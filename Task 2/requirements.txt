@@ -1,0 +1,3 @@
+# Only needed for the figures (Gantt chart, convergence / sweep plots, swarm plots).
+# The GA, PSO, the Excel reader and the parameter studies run on the Python standard library.
+matplotlib>=3.5

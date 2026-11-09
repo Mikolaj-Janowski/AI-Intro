@@ -1,0 +1,133 @@
+All entry points go through `main.py`. There are **four subcommands**.
+
+---
+
+## 1. `demo` — one instance, every algorithm
+
+```powershell
+python main.py demo
+```
+
+Builds one map, prints cities / cost matrix, runs all (default) algorithms, prints cost / time / memory / path.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--n N` | `7` | Number of cities |
+| `--scenario NAME` | `all` | `full-sym`, `full-asym`, `80pct-sym`, `80pct-asym`, or `all` |
+| `--seed N` | `42` | RNG seed |
+| `--start N` | `0` | Start city index |
+| `--tree` | off | Print the full state tree (small `n` only) |
+| `--matrix` | off | Always print the cost matrix (auto for `n ≤ 10`) |
+| `--plot` | off | Save a 3D map PNG with the best tour |
+| `--time-limit S` | `30` | Seconds per algorithm (`0` = unlimited) |
+| `--node-limit N` | `1000000` | Max states in memory (`0` = unlimited) |
+| `--algorithms LIST` | `all` | e.g. `BFS,DFS,NN,ACO` |
+| `--extras` | off | Also include optional algorithms |
+| `--out DIR` | `results` | Where to write the map PNG |
+
+Examples:
+
+```powershell
+python main.py demo --n 6 --scenario 80pct-asym --tree --plot
+python main.py demo --n 10 --algorithms BFS,DFS,A*-MST --time-limit 5
+python main.py demo --extras
+```
+
+---
+
+## 2. `tree` — print only the state tree
+
+```powershell
+python main.py tree
+```
+
+Prints cities, cost matrix, and the ASCII state tree (tours + dead ends). No solvers.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--n N` | `5` | Number of cities |
+| `--scenario NAME` | `all` | First scenario if `all`; prefer a single name |
+| `--seed N` | `42` | RNG seed |
+| `--start N` | `0` | Start city |
+
+Example:
+
+```powershell
+python main.py tree --n 5 --scenario full-sym
+```
+
+---
+
+## 3. `benchmark` — Task 4 full test suite
+
+```powershell
+python main.py benchmark
+```
+
+Runs every chosen algorithm × every scenario × `n = n-min … n-max`. Writes:
+
+- `results/benchmark.csv`
+- `results/summary.txt`
+- `results/benchmark_*.png` (unless `--no-plots`)
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--n-min N` | `5` | Smallest city count |
+| `--n-max N` | `20` | Largest city count |
+| `--scenario NAME` | `all` | Which scenarios |
+| `--seed N` | `42` | RNG seed |
+| `--start N` | `0` | Start city |
+| `--time-limit S` | `30` | Seconds per run (`0` = unlimited) |
+| `--node-limit N` | `1000000` | Max states per run (`0` = unlimited) |
+| `--algorithms LIST` | `all` | Subset of algorithms |
+| `--extras` | off | Include optional algorithms |
+| `--no-memory` | off | Skip tracemalloc pass (faster timings only) |
+| `--no-plots` | off | Don’t write PNGs |
+| `--out DIR` | `results` | Output folder |
+
+Examples:
+
+```powershell
+python main.py benchmark
+python main.py benchmark --n-min 5 --n-max 12 --time-limit 10
+python main.py benchmark --scenario full-sym --algorithms BFS,DFS,NN,ACO
+python main.py benchmark --extras --no-plots --out results_extras
+```
+
+---
+
+## 4. `report` — rebuild tables/plots from a CSV
+
+```powershell
+python main.py report
+```
+
+Does **not** re-run solvers. Reads an existing CSV and regenerates `summary.txt` + PNGs.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--csv PATH` | `results/benchmark.csv` | Input CSV |
+| `--out DIR` | `results` | Output folder |
+| `--no-plots` | off | Tables only |
+
+Example:
+
+```powershell
+python main.py report --csv results/benchmark.csv --out results
+```
+
+---
+
+## Algorithm labels for `--algorithms`
+
+**Defaults:** `BFS`, `DFS`, `NN`, `Dijkstra`, `A*-MST`, `A*-2xMST`, `A*-NN`, `ACO`
+
+**With `--extras` also:** `DFS-B&B`, `NN-pure`, `Dijkstra-tree`, `A*-MST-tree`
+
+Use `all` (default) for everything in the current pool.
+
+---
+
+## Scenario names for `--scenario`
+
+`full-sym` · `full-asym` · `80pct-sym` · `80pct-asym` · `all`

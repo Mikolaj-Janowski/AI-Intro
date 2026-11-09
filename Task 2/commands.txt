@@ -1,0 +1,155 @@
+All entry points go through `main.py`. There are **six subcommands**.
+Run everything from the `Task 2` folder.
+
+---
+
+## 1. `data` — show the instance read from the Excel file
+
+```powershell
+python main.py data
+python main.py data --all                       # print all 50 tasks
+```
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--xlsx PATH` | `data/GA_task.xlsx` | Excel workbook with the tasks |
+| `--sheet NAME` | first non-empty sheet | Worksheet to read |
+| `--all` | off | Print every task instead of the first 10 |
+
+---
+
+## 2. `ga` — one GA run on the job-shop instance
+
+```powershell
+python main.py ga
+```
+
+Prints the instance, the dispatching-rule baselines, the GA progress, the best schedule as a text
+Gantt chart; writes `<tag>_schedule.txt`, `<tag>_gantt.png`, `<tag>_convergence.png`.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--pop N` | `100` | Population size |
+| `--generations N` | `300` | Generation limit |
+| `--evaluations N` | off | Stop after N fitness evaluations |
+| `--time-limit S` | off | Stop after S seconds |
+| `--selection` | `tournament` | `tournament`, `roulette`, `rank` |
+| `--k N` | `3` | Tournament size |
+| `--crossover` | `pox` | `pox`, `ppx`, `ox` |
+| `--pc P` | `0.8` | Crossover probability |
+| `--mutation` | `swap` | `swap`, `insert`, `invert` |
+| `--pm P` | `0.2` | Mutation probability per child |
+| `--moves N` | `1` | Elementary moves per mutation |
+| `--elite N` | `2` | Individuals copied unchanged (generational replacement) |
+| `--replacement` | `generational` | `generational` or `plus` ((mu+lambda)) |
+| `--decoder` | `gap` | `gap` (active schedule, gap filling) or `semi` (semi-active) |
+| `--init` | `random` | `random` or `seeded` (dispatching-rule individuals in the first population) |
+| `--seed N` | `0` | RNG seed |
+| `--log-every N` | `10` | Progress line every N generations |
+| `--out DIR` | `results/ga` | Output folder |
+| `--tag NAME` | `ga_<decoder>_seed<seed>` | File-name prefix |
+| `--no-plots` | off | Skip the PNGs |
+
+Examples:
+
+```powershell
+python main.py ga --pop 200 --generations 150 --seed 3
+python main.py ga --decoder semi --evaluations 50000 --generations 100000
+python main.py ga --selection rank --crossover ppx --mutation insert --pm 0.5 --init seeded
+python main.py ga --time-limit 60 --generations 100000 --tag ga_60s
+```
+
+---
+
+## 3. `ga-study` — GA parameter study (exercise 1 "test with different parameters")
+
+```powershell
+python main.py ga-study                         # 5 seeds x 20 000 evaluations, both decoders (~25 min on 4 cores)
+python main.py ga-study --quick                 # smoke test: 2 seeds x 4 000 evaluations
+```
+
+One-factor-at-a-time sweeps around the baseline (pop 100, tournament 3, POX 0.8, swap 0.2,
+elite 2, gap decoder): `pop_size`, `pm`, `pc`, `selection`, `crossover`, `mutation`,
+`mutation_moves`, `elitism`, `init`, plus a `time-budget` sweep comparing the decoders at equal
+wall-clock time. Writes `results/ga/runs.csv`, `curves.csv`, `summary.txt`, `conv_*.png`,
+`gantt_best.png`, `best_schedule.txt`.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--seeds N` | `5` | Seeds per setting |
+| `--budget N` | `20000` | Fitness evaluations per run |
+| `--time-budget S` | `20` | Seconds per run in the decoder time sweep |
+| `--decoders LIST` | `gap,semi` | Decoders for which the sweeps are run |
+| `--sweeps LIST` | `all` | Subset, e.g. `pop_size,pm,selection` |
+| `--no-time-sweep` | off | Skip the time-budget sweep |
+| `--workers N` | all CPUs | Parallel processes |
+| `--quick` | off | 2 seeds, 4 000 evaluations |
+| `--out DIR` | `results/ga` | Output folder |
+
+---
+
+## 4. `pso` — one PSO run on the Beale function
+
+```powershell
+python main.py pso
+```
+
+Prints progress and the final best point; writes `<tag>_swarm.png` (positions at iterations
+0/2/5/10/20/50), `<tag>_trajectories.png`, `<tag>_convergence.png`.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--swarm N` | `30` | Particles |
+| `--iterations N` | `200` | Iterations |
+| `--w W` | `0.7298` | Inertia weight |
+| `--w-end W` | off | Linear decrease of the inertia from `--w` to this value |
+| `--c1 C` / `--c2 C` | `1.49618` | Cognitive / social coefficient |
+| `--vmax F` | `0.5` | Velocity clamp as a fraction of the domain width (`0` = none) |
+| `--topology` | `gbest` | `gbest` or `ring` |
+| `--k N` | `1` | Ring neighbourhood radius |
+| `--boundary` | `clamp` | `clamp`, `reflect`, `random`, `none` |
+| `--target F` | `1e-6` | Success threshold on f |
+| `--seed N` | `0` | RNG seed |
+| `--log-every N` | `10` | Progress line every N iterations |
+| `--out DIR` | `results/pso` | Output folder |
+| `--tag NAME` | `pso_seed<seed>` | File-name prefix |
+| `--no-plots` | off | Skip the PNGs |
+
+Examples:
+
+```powershell
+python main.py pso --w 0.9 --iterations 500
+python main.py pso --w 0.9 --w-end 0.4
+python main.py pso --swarm 10 --topology ring --k 1 --seed 7
+python main.py pso --c1 2 --c2 0 --tag cognitive_only
+```
+
+---
+
+## 5. `pso-study` — PSO parameter study (exercise 2 "test with different parameters")
+
+```powershell
+python main.py pso-study                        # 30 seeds per setting (~1 min)
+```
+
+Sweeps: `swarm_size`, `inertia`, `acceleration`, `vmax`, `topology`, `boundary`, `iterations`,
+plus uniform random search with the same number of evaluations. Writes `results/pso/runs.csv`,
+`curves.csv`, `summary.txt`, `conv_*.png`, `landscape.png`, `swarm.png`, `trajectories.png`,
+`convergence.png`.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--seeds N` | `30` | Seeds per setting |
+| `--sweeps LIST` | `all` | Subset, e.g. `inertia,topology` |
+| `--out DIR` | `results/pso` | Output folder |
+
+---
+
+## 6. `report` — rebuild tables/plots from the CSV files
+
+```powershell
+python main.py report --which ga
+python main.py report --which pso --no-plots
+```
+
+Does **not** re-run anything; reads `runs.csv` / `curves.csv` and regenerates `summary.txt` and the PNGs.

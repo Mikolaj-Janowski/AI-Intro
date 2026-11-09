@@ -1,0 +1,446 @@
+380 (sweep, value, seed) entries, 300 distinct GA runs (26 already done, 274 to do), budget 20000 evaluations (20.0s for the time sweep), 4 workers
+[   1/274]    41.4s  best 2074  (20000 evals, 40.64s)  pop=20 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=2
+[   2/274]    41.4s  best 2091  (20000 evals, 40.42s)  pop=20 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=3
+[   3/274]    41.4s  best 2073  (20018 evals, 40.24s)  pop=50 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=0
+[   4/274]    42.4s  best 2081  (20000 evals, 41.42s)  pop=20 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=4
+[   5/274]    84.4s  best 2082  (20018 evals, 42.24s)  pop=50 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=1
+[   6/274]    84.4s  best 2081  (20018 evals, 42.32s)  pop=50 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=2
+[   7/274]    84.4s  best 2075  (20018 evals, 42.02s)  pop=50 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=3
+[   8/274]    85.5s  best 2073  (20018 evals, 42.71s)  pop=50 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=4
+[   9/274]   121.0s  best 2073  (20092 evals, 36.11s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=0
+[  10/274]   121.1s  best 2073  (20092 evals, 35.84s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.5) elite=2 repl=generational dec=gap init=random seed=0
+[  11/274]   121.6s  best 2073  (20092 evals, 36.53s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.5) elite=2 repl=generational dec=gap init=random seed=1
+[  12/274]   122.1s  best 2073  (20092 evals, 36.01s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.5) elite=2 repl=generational dec=gap init=random seed=2
+[  13/274]   161.9s  best 2073  (20092 evals, 40.0s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.5) elite=2 repl=generational dec=gap init=random seed=3
+[  14/274]   161.9s  best 2073  (20092 evals, 39.92s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.5) elite=2 repl=generational dec=gap init=random seed=4
+[  15/274]   161.9s  best 2073  (20092 evals, 39.98s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=1.0) elite=2 repl=generational dec=gap init=random seed=0
+[  16/274]   162.4s  best 2073  (20092 evals, 39.73s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=1.0) elite=2 repl=generational dec=gap init=random seed=1
+[  17/274]   196.9s  best 2104  (20092 evals, 33.93s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.0) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=0
+[  18/274]   197.5s  best 2073  (20092 evals, 34.87s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=1.0) elite=2 repl=generational dec=gap init=random seed=3
+[  19/274]   198.0s  best 2073  (20092 evals, 35.29s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=1.0) elite=2 repl=generational dec=gap init=random seed=2
+[  20/274]   198.0s  best 2073  (20092 evals, 35.19s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=1.0) elite=2 repl=generational dec=gap init=random seed=4
+[  21/274]   233.1s  best 2095  (20092 evals, 35.52s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.0) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=1
+[  22/274]   233.6s  best 2081  (20092 evals, 35.61s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.0) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=2
+[  23/274]   234.1s  best 2104  (20092 evals, 35.42s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.0) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=3
+[  24/274]   234.7s  best 2094  (20092 evals, 35.67s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.0) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=4
+[  25/274]   271.3s  best 2073  (20092 evals, 37.5s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.5) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=0
+[  26/274]   272.3s  best 2085  (20092 evals, 38.18s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.5) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=1
+[  27/274]   272.3s  best 2073  (20092 evals, 37.83s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.5) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=2
+[  28/274]   273.4s  best 2078  (20092 evals, 37.69s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.5) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=3
+[  29/274]   308.9s  best 2073  (20092 evals, 36.66s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.5) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=4
+[  30/274]   310.4s  best 2073  (20092 evals, 37.66s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=1.0) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=0
+[  31/274]   310.4s  best 2073  (20092 evals, 37.66s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=1.0) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=1
+[  32/274]   312.0s  best 2073  (20092 evals, 37.59s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=1.0) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=2
+[  33/274]   345.1s  best 2073  (20092 evals, 35.84s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=1.0) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=3
+[  34/274]   346.8s  best 2073  (20092 evals, 35.96s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=2) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=0
+[  35/274]   349.1s  best 2073  (20092 evals, 37.84s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=1.0) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=4
+[  36/274]   350.1s  best 2073  (20092 evals, 37.78s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=2) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=1
+[  37/274]   383.7s  best 2073  (20092 evals, 37.71s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=2) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=2
+[  38/274]   385.7s  best 2073  (20092 evals, 37.44s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=2) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=3
+[  39/274]   386.3s  best 2073  (20092 evals, 36.38s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=2) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=4
+[  40/274]   386.9s  best 2089  (20092 evals, 36.15s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=5) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=0
+[  41/274]   423.0s  best 2073  (20092 evals, 38.84s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=5) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=1
+[  42/274]   425.1s  best 2073  (20092 evals, 38.19s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=5) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=2
+[  43/274]   425.1s  best 2073  (20092 evals, 38.28s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=5) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=3
+[  44/274]   426.1s  best 2074  (20092 evals, 38.75s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=5) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=4
+[  45/274]   464.6s  best 2077  (20092 evals, 40.75s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=10) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=0
+[  46/274]   466.2s  best 2073  (20092 evals, 40.5s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=10) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=2
+[  47/274]   466.7s  best 2089  (20092 evals, 39.92s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=10) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=3
+[  48/274]   467.2s  best 2074  (20092 evals, 41.32s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=10) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=1
+[  49/274]   502.8s  best 2073  (20092 evals, 36.83s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=10) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=4
+[  50/274]   503.9s  best 2074  (20092 evals, 37.29s)  pop=100 gen=1000000000 evals=20000 sel=roulette xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=0
+[  51/274]   503.9s  best 2099  (20092 evals, 36.74s)  pop=100 gen=1000000000 evals=20000 sel=roulette xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=1
+[  52/274]   504.9s  best 2080  (20092 evals, 37.14s)  pop=100 gen=1000000000 evals=20000 sel=roulette xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=2
+[  53/274]   543.6s  best 2083  (20092 evals, 40.06s)  pop=100 gen=1000000000 evals=20000 sel=roulette xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=3
+[  54/274]   544.7s  best 2081  (20092 evals, 40.02s)  pop=100 gen=1000000000 evals=20000 sel=roulette xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=4
+[  55/274]   545.2s  best 2073  (20092 evals, 40.86s)  pop=100 gen=1000000000 evals=20000 sel=rank xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=0
+[  56/274]   545.7s  best 2073  (20092 evals, 40.12s)  pop=100 gen=1000000000 evals=20000 sel=rank xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=1
+[  57/274]   584.0s  best 2073  (20092 evals, 39.74s)  pop=100 gen=1000000000 evals=20000 sel=rank xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=2
+[  58/274]   584.5s  best 2073  (20092 evals, 39.45s)  pop=100 gen=1000000000 evals=20000 sel=rank xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=3
+[  59/274]   585.6s  best 2073  (20092 evals, 39.97s)  pop=100 gen=1000000000 evals=20000 sel=rank xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=4
+[  60/274]   589.8s  best 2086  (20092 evals, 43.52s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=ppx(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=0
+[  61/274]   627.9s  best 2088  (20092 evals, 42.93s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=ppx(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=1
+[  62/274]   628.4s  best 2074  (20092 evals, 43.07s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=ppx(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=2
+[  63/274]   629.5s  best 2092  (20092 evals, 43.22s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=ppx(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=3
+[  64/274]   634.2s  best 2082  (20092 evals, 43.61s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=ppx(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=4
+[  65/274]   669.2s  best 2073  (20092 evals, 40.83s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=ox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=0
+[  66/274]   670.2s  best 2076  (20092 evals, 41.17s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=ox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=1
+[  67/274]   670.2s  best 2073  (20092 evals, 40.3s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=ox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=2
+[  68/274]   674.4s  best 2078  (20092 evals, 39.73s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=ox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=3
+[  69/274]   713.8s  best 2074  (20092 evals, 44.09s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=ox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=4
+[  70/274]   714.9s  best 2073  (20092 evals, 44.21s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=insert(pm=0.2) elite=2 repl=generational dec=gap init=random seed=0
+[  71/274]   714.9s  best 2073  (20092 evals, 44.12s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=insert(pm=0.2) elite=2 repl=generational dec=gap init=random seed=1
+[  72/274]   720.1s  best 2073  (20092 evals, 44.89s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=insert(pm=0.2) elite=2 repl=generational dec=gap init=random seed=2
+[  73/274]   755.4s  best 2073  (20092 evals, 40.85s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=insert(pm=0.2) elite=2 repl=generational dec=gap init=random seed=3
+[  74/274]   757.0s  best 2073  (20092 evals, 41.12s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=insert(pm=0.2) elite=2 repl=generational dec=gap init=random seed=4
+[  75/274]   757.0s  best 2073  (20092 evals, 41.54s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=invert(pm=0.2) elite=2 repl=generational dec=gap init=random seed=0
+[  76/274]   761.6s  best 2073  (20092 evals, 40.45s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=invert(pm=0.2) elite=2 repl=generational dec=gap init=random seed=1
+[  77/274]   794.1s  best 2073  (20092 evals, 38.07s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=invert(pm=0.2) elite=2 repl=generational dec=gap init=random seed=2
+[  78/274]   796.2s  best 2073  (20092 evals, 38.5s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=invert(pm=0.2) elite=2 repl=generational dec=gap init=random seed=3
+[  79/274]   796.2s  best 2073  (20092 evals, 38.03s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=invert(pm=0.2) elite=2 repl=generational dec=gap init=random seed=4
+[  80/274]   799.8s  best 2073  (20092 evals, 37.65s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=0
+[  81/274]   834.4s  best 2073  (20092 evals, 39.57s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=1
+[  82/274]   836.5s  best 2073  (20092 evals, 39.69s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=2
+[  83/274]   837.1s  best 2073  (20092 evals, 40.08s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=3
+[  84/274]   841.3s  best 2073  (20092 evals, 40.01s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=4
+[  85/274]   870.1s  best 2073  (20092 evals, 34.48s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=0
+[  86/274]   871.7s  best 2073  (20092 evals, 34.61s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=1
+[  87/274]   873.3s  best 2073  (20092 evals, 35.13s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=2
+[  88/274]   877.5s  best 2073  (20092 evals, 35.82s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=3
+[  89/274]   913.7s  best 2073  (20092 evals, 42.71s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=4
+[  90/274]   913.7s  best 2073  (20000 evals, 41.37s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=0 repl=generational dec=gap init=random seed=0
+[  91/274]   914.8s  best 2073  (20000 evals, 40.32s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=0 repl=generational dec=gap init=random seed=1
+[  92/274]   917.8s  best 2073  (20000 evals, 39.63s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=0 repl=generational dec=gap init=random seed=2
+[  93/274]   953.4s  best 2073  (20000 evals, 39.13s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=0 repl=generational dec=gap init=random seed=3
+[  94/274]   953.5s  best 2073  (20000 evals, 38.88s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=0 repl=generational dec=gap init=random seed=4
+[  95/274]   954.5s  best 2073  (20098 evals, 39.15s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=1 repl=generational dec=gap init=random seed=0
+[  96/274]   958.1s  best 2073  (20098 evals, 39.6s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=1 repl=generational dec=gap init=random seed=1
+[  97/274]   991.6s  best 2073  (20098 evals, 37.26s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=1 repl=generational dec=gap init=random seed=2
+[  98/274]   991.6s  best 2073  (20098 evals, 37.67s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=1 repl=generational dec=gap init=random seed=3
+[  99/274]   992.6s  best 2073  (20098 evals, 37.23s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=1 repl=generational dec=gap init=random seed=4
+[ 100/274]   996.2s  best 2073  (20080 evals, 37.1s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=10 repl=generational dec=gap init=random seed=0
+[ 101/274]  1028.1s  best 2073  (20080 evals, 35.81s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=10 repl=generational dec=gap init=random seed=1
+[ 102/274]  1028.1s  best 2073  (20080 evals, 35.66s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=10 repl=generational dec=gap init=random seed=2
+[ 103/274]  1029.7s  best 2075  (20080 evals, 36.24s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=10 repl=generational dec=gap init=random seed=3
+[ 104/274]  1033.9s  best 2073  (20080 evals, 37.26s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=10 repl=generational dec=gap init=random seed=4
+[ 105/274]  1073.0s  best 2077  (20000 evals, 44.47s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=50 repl=generational dec=gap init=random seed=0
+[ 106/274]  1073.6s  best 2073  (20000 evals, 44.47s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=50 repl=generational dec=gap init=random seed=1
+[ 107/274]  1075.1s  best 2073  (20000 evals, 44.98s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=50 repl=generational dec=gap init=random seed=2
+[ 108/274]  1079.3s  best 2087  (20000 evals, 44.78s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=50 repl=generational dec=gap init=random seed=3
+[ 109/274]  1109.2s  best 2073  (20000 evals, 35.6s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=50 repl=generational dec=gap init=random seed=4
+[ 110/274]  1110.4s  best 2081  (20000 evals, 35.99s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=plus dec=gap init=random seed=0
+[ 111/274]  1112.0s  best 2073  (20000 evals, 36.26s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=plus dec=gap init=random seed=1
+[ 112/274]  1117.2s  best 2073  (20000 evals, 37.38s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=plus dec=gap init=random seed=2
+[ 113/274]  1146.4s  best 2073  (20000 evals, 35.97s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=plus dec=gap init=random seed=3
+[ 114/274]  1146.4s  best 2073  (20000 evals, 35.13s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=plus dec=gap init=random seed=4
+[ 115/274]  1148.0s  best 2073  (20092 evals, 35.17s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=seeded seed=0
+[ 116/274]  1153.7s  best 2073  (20092 evals, 36.02s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=seeded seed=1
+[ 117/274]  1158.9s  best 2175  (20000 evals, 4.35s)  pop=20 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=0
+[ 118/274]  1164.1s  best 2170  (20000 evals, 4.7s)  pop=20 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=1
+[ 119/274]  1168.3s  best 2099  (20000 evals, 3.57s)  pop=20 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=2
+[ 120/274]  1173.5s  best 2134  (20000 evals, 4.31s)  pop=20 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=3
+[ 121/274]  1177.6s  best 2089  (20000 evals, 3.58s)  pop=20 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=4
+[ 122/274]  1182.3s  best 2155  (20018 evals, 3.71s)  pop=50 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=0
+[ 123/274]  1184.9s  best 2073  (20092 evals, 38.01s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=seeded seed=2
+[ 124/274]  1184.9s  best 2073  (20092 evals, 38.06s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=seeded seed=3
+[ 125/274]  1187.0s  best 2116  (20018 evals, 3.65s)  pop=50 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=1
+[ 126/274]  1187.5s  best 2073  (20092 evals, 38.3s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=seeded seed=4
+[ 127/274]  1189.0s  best 2120  (20018 evals, 3.67s)  pop=50 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=2
+[ 128/274]  1189.0s  best 2120  (20018 evals, 3.64s)  pop=50 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=3
+[ 129/274]  1191.1s  best 2130  (20018 evals, 3.69s)  pop=50 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=4
+[ 130/274]  1191.6s  best 2104  (20092 evals, 3.7s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=0
+[ 131/274]  1193.2s  best 2095  (20092 evals, 3.68s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=1
+[ 132/274]  1193.2s  best 2089  (20092 evals, 3.7s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=2
+[ 133/274]  1195.2s  best 2100  (20092 evals, 3.67s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=3
+[ 134/274]  1195.7s  best 2108  (20092 evals, 3.75s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=4
+[ 135/274]  1197.2s  best 2073  (20000 evals, 3.77s)  pop=200 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=0
+[ 136/274]  1197.3s  best 2094  (20000 evals, 3.69s)  pop=200 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=1
+[ 137/274]  1199.3s  best 2110  (20000 evals, 3.76s)  pop=200 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=2
+[ 138/274]  1199.8s  best 2094  (20000 evals, 3.75s)  pop=200 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=3
+[ 139/274]  1201.3s  best 2073  (20000 evals, 3.7s)  pop=200 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=4
+[ 140/274]  1201.3s  best 2096  (20300 evals, 3.76s)  pop=400 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=0
+[ 141/274]  1203.4s  best 2073  (20300 evals, 3.79s)  pop=400 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=1
+[ 142/274]  1204.4s  best 2115  (20300 evals, 3.93s)  pop=400 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=2
+[ 143/274]  1205.5s  best 2150  (20300 evals, 3.79s)  pop=400 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=4
+[ 144/274]  1206.0s  best 2149  (20300 evals, 3.83s)  pop=400 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=3
+[ 145/274]  1208.1s  best 2112  (20092 evals, 4.16s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.0) elite=2 repl=generational dec=semi init=random seed=0
+[ 146/274]  1209.7s  best 2211  (20092 evals, 4.53s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.0) elite=2 repl=generational dec=semi init=random seed=1
+[ 147/274]  1210.7s  best 2136  (20092 evals, 4.86s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.0) elite=2 repl=generational dec=semi init=random seed=2
+[ 148/274]  1211.3s  best 2134  (20092 evals, 4.95s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.0) elite=2 repl=generational dec=semi init=random seed=3
+[ 149/274]  1213.9s  best 2162  (20092 evals, 5.25s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.0) elite=2 repl=generational dec=semi init=random seed=4
+[ 150/274]  1215.5s  best 2093  (20092 evals, 5.17s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.05) elite=2 repl=generational dec=semi init=random seed=0
+[ 151/274]  1216.5s  best 2110  (20092 evals, 4.84s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.05) elite=2 repl=generational dec=semi init=random seed=1
+[ 152/274]  1216.5s  best 2129  (20092 evals, 4.54s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.05) elite=2 repl=generational dec=semi init=random seed=2
+[ 153/274]  1219.2s  best 2198  (20092 evals, 4.74s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.05) elite=2 repl=generational dec=semi init=random seed=3
+[ 154/274]  1220.8s  best 2082  (20092 evals, 4.54s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.05) elite=2 repl=generational dec=semi init=random seed=4
+[ 155/274]  1221.9s  best 2109  (20092 evals, 4.82s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.5) elite=2 repl=generational dec=semi init=random seed=0
+[ 156/274]  1221.9s  best 2110  (20092 evals, 4.69s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.5) elite=2 repl=generational dec=semi init=random seed=1
+[ 157/274]  1224.5s  best 2073  (20092 evals, 4.47s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.5) elite=2 repl=generational dec=semi init=random seed=2
+[ 158/274]  1226.2s  best 2127  (20092 evals, 4.3s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.5) elite=2 repl=generational dec=semi init=random seed=3
+[ 159/274]  1226.7s  best 2089  (20092 evals, 4.19s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=1.0) elite=2 repl=generational dec=semi init=random seed=0
+[ 160/274]  1227.3s  best 2099  (20092 evals, 4.17s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.5) elite=2 repl=generational dec=semi init=random seed=4
+[ 161/274]  1231.0s  best 2106  (20092 evals, 5.66s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=1.0) elite=2 repl=generational dec=semi init=random seed=1
+[ 162/274]  1232.5s  best 2108  (20092 evals, 5.71s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=1.0) elite=2 repl=generational dec=semi init=random seed=2
+[ 163/274]  1233.1s  best 2086  (20092 evals, 5.72s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=1.0) elite=2 repl=generational dec=semi init=random seed=3
+[ 164/274]  1233.6s  best 2099  (20092 evals, 5.53s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=1.0) elite=2 repl=generational dec=semi init=random seed=4
+[ 165/274]  1234.7s  best 2176  (20092 evals, 3.21s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.0) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=0
+[ 166/274]  1236.3s  best 2116  (20092 evals, 3.01s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.0) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=1
+[ 167/274]  1236.8s  best 2170  (20092 evals, 2.97s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.0) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=2
+[ 168/274]  1237.3s  best 2209  (20092 evals, 2.95s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.0) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=3
+[ 169/274]  1238.4s  best 2163  (20092 evals, 2.9s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.0) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=4
+[ 170/274]  1240.4s  best 2165  (20092 evals, 3.7s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.5) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=0
+[ 171/274]  1241.0s  best 2091  (20092 evals, 3.75s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.5) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=1
+[ 172/274]  1241.5s  best 2120  (20092 evals, 3.69s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.5) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=2
+[ 173/274]  1242.5s  best 2099  (20092 evals, 3.72s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.5) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=3
+[ 174/274]  1244.6s  best 2095  (20092 evals, 3.78s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.5) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=4
+[ 175/274]  1246.8s  best 2092  (20092 evals, 4.86s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=1.0) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=0
+[ 176/274]  1247.3s  best 2073  (20092 evals, 5.0s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=1.0) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=1
+[ 177/274]  1248.3s  best 2087  (20092 evals, 5.21s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=1.0) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=2
+[ 178/274]  1250.4s  best 2108  (20092 evals, 5.46s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=1.0) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=3
+[ 179/274]  1253.0s  best 2073  (20092 evals, 5.58s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=1.0) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=4
+[ 180/274]  1253.0s  best 2116  (20092 evals, 4.94s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=2) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=0
+[ 181/274]  1254.1s  best 2099  (20092 evals, 4.79s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=2) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=1
+[ 182/274]  1255.7s  best 2099  (20092 evals, 4.57s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=2) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=2
+[ 183/274]  1257.7s  best 2110  (20092 evals, 3.88s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=2) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=3
+[ 184/274]  1257.7s  best 2073  (20092 evals, 3.85s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=2) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=4
+[ 185/274]  1258.7s  best 2099  (20092 evals, 3.83s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=5) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=0
+[ 186/274]  1260.3s  best 2132  (20092 evals, 3.87s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=5) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=1
+[ 187/274]  1262.3s  best 2120  (20092 evals, 3.87s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=5) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=2
+[ 188/274]  1262.3s  best 2150  (20092 evals, 3.83s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=5) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=3
+[ 189/274]  1263.4s  best 2087  (20092 evals, 3.91s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=5) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=4
+[ 190/274]  1264.9s  best 2117  (20092 evals, 3.91s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=10) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=0
+[ 191/274]  1267.0s  best 2156  (20092 evals, 3.9s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=10) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=1
+[ 192/274]  1267.0s  best 2110  (20092 evals, 3.93s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=10) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=2
+[ 193/274]  1268.0s  best 2135  (20092 evals, 3.92s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=10) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=3
+[ 194/274]  1269.5s  best 2120  (20092 evals, 3.99s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=10) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=4
+[ 195/274]  1271.6s  best 2206  (20092 evals, 3.93s)  pop=100 gen=1000000000 evals=20000 sel=roulette xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=0
+[ 196/274]  1271.6s  best 2191  (20092 evals, 3.93s)  pop=100 gen=1000000000 evals=20000 sel=roulette xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=1
+[ 197/274]  1272.6s  best 2249  (20092 evals, 3.91s)  pop=100 gen=1000000000 evals=20000 sel=roulette xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=2
+[ 198/274]  1274.2s  best 2214  (20092 evals, 3.88s)  pop=100 gen=1000000000 evals=20000 sel=roulette xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=3
+[ 199/274]  1276.3s  best 2089  (20092 evals, 4.4s)  pop=100 gen=1000000000 evals=20000 sel=rank xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=0
+[ 200/274]  1276.8s  best 2208  (20092 evals, 4.56s)  pop=100 gen=1000000000 evals=20000 sel=roulette xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=4
+[ 201/274]  1277.9s  best 2129  (20092 evals, 4.56s)  pop=100 gen=1000000000 evals=20000 sel=rank xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=1
+[ 202/274]  1279.4s  best 2127  (20092 evals, 4.6s)  pop=100 gen=1000000000 evals=20000 sel=rank xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=2
+[ 203/274]  1281.0s  best 2073  (20092 evals, 4.22s)  pop=100 gen=1000000000 evals=20000 sel=rank xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=3
+[ 204/274]  1282.0s  best 2099  (20092 evals, 4.3s)  pop=100 gen=1000000000 evals=20000 sel=rank xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=4
+[ 205/274]  1285.1s  best 2104  (20092 evals, 6.72s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=ppx(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=0
+[ 206/274]  1286.7s  best 2094  (20092 evals, 6.75s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=ppx(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=1
+[ 207/274]  1288.2s  best 2117  (20092 evals, 6.8s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=ppx(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=2
+[ 208/274]  1289.2s  best 2110  (20092 evals, 6.69s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=ppx(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=3
+[ 209/274]  1291.8s  best 2110  (20092 evals, 4.41s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=ox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=0
+[ 210/274]  1292.3s  best 2115  (20092 evals, 6.77s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=ppx(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=4
+[ 211/274]  1293.4s  best 2143  (20092 evals, 4.52s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=ox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=1
+[ 212/274]  1294.5s  best 2158  (20092 evals, 4.72s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=ox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=2
+[ 213/274]  1297.0s  best 2168  (20092 evals, 4.81s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=ox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=3
+[ 214/274]  1298.1s  best 2117  (20092 evals, 4.89s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=ox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=4
+[ 215/274]  1298.1s  best 2151  (20092 evals, 4.14s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=insert(pm=0.2) elite=2 repl=generational dec=semi init=random seed=0
+[ 216/274]  1299.1s  best 2088  (20092 evals, 4.09s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=insert(pm=0.2) elite=2 repl=generational dec=semi init=random seed=1
+[ 217/274]  1301.8s  best 2086  (20092 evals, 4.27s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=insert(pm=0.2) elite=2 repl=generational dec=semi init=random seed=2
+[ 218/274]  1302.8s  best 2110  (20092 evals, 4.14s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=insert(pm=0.2) elite=2 repl=generational dec=semi init=random seed=3
+[ 219/274]  1302.8s  best 2089  (20092 evals, 4.13s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=insert(pm=0.2) elite=2 repl=generational dec=semi init=random seed=4
+[ 220/274]  1303.9s  best 2148  (20092 evals, 4.17s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=invert(pm=0.2) elite=2 repl=generational dec=semi init=random seed=0
+[ 221/274]  1306.4s  best 2147  (20092 evals, 3.89s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=invert(pm=0.2) elite=2 repl=generational dec=semi init=random seed=1
+[ 222/274]  1307.0s  best 2120  (20092 evals, 3.84s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=invert(pm=0.2) elite=2 repl=generational dec=semi init=random seed=2
+[ 223/274]  1307.5s  best 2234  (20092 evals, 3.98s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=invert(pm=0.2) elite=2 repl=generational dec=semi init=random seed=3
+[ 224/274]  1308.5s  best 2151  (20092 evals, 3.95s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=invert(pm=0.2) elite=2 repl=generational dec=semi init=random seed=4
+[ 225/274]  1311.1s  best 2099  (20092 evals, 3.86s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=0
+[ 226/274]  1311.1s  best 2120  (20092 evals, 3.77s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=1
+[ 227/274]  1311.6s  best 2111  (20092 evals, 3.8s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=2
+[ 228/274]  1312.7s  best 2099  (20092 evals, 3.83s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=3
+[ 229/274]  1315.2s  best 2118  (20092 evals, 3.79s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=4
+[ 230/274]  1315.8s  best 2111  (20092 evals, 3.8s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=0
+[ 231/274]  1316.4s  best 2159  (20092 evals, 4.0s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=1
+[ 232/274]  1317.5s  best 2110  (20092 evals, 4.4s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=2
+[ 233/274]  1321.1s  best 2110  (20092 evals, 5.44s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=3
+[ 234/274]  1322.2s  best 2105  (20092 evals, 5.17s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=4
+[ 235/274]  1322.2s  best 2107  (20000 evals, 5.0s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=0 repl=generational dec=semi init=random seed=0
+[ 236/274]  1323.2s  best 2090  (20000 evals, 4.89s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=0 repl=generational dec=semi init=random seed=1
+[ 237/274]  1326.4s  best 2089  (20000 evals, 4.68s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=0 repl=generational dec=semi init=random seed=2
+[ 238/274]  1328.0s  best 2073  (20000 evals, 5.24s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=0 repl=generational dec=semi init=random seed=3
+[ 239/274]  1328.1s  best 2073  (20000 evals, 5.13s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=0 repl=generational dec=semi init=random seed=4
+[ 240/274]  1329.7s  best 2099  (20098 evals, 5.33s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=1 repl=generational dec=semi init=random seed=0
+[ 241/274]  1332.8s  best 2128  (20098 evals, 4.77s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=1 repl=generational dec=semi init=random seed=1
+[ 242/274]  1333.3s  best 2099  (20098 evals, 4.43s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=1 repl=generational dec=semi init=random seed=2
+[ 243/274]  1333.3s  best 2110  (20098 evals, 4.53s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=1 repl=generational dec=semi init=random seed=3
+[ 244/274]  1334.8s  best 2073  (20098 evals, 4.3s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=1 repl=generational dec=semi init=random seed=4
+[ 245/274]  1337.4s  best 2108  (20080 evals, 4.12s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=10 repl=generational dec=semi init=random seed=0
+[ 246/274]  1337.9s  best 2167  (20080 evals, 4.05s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=10 repl=generational dec=semi init=random seed=1
+[ 247/274]  1337.9s  best 2109  (20080 evals, 4.05s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=10 repl=generational dec=semi init=random seed=2
+[ 248/274]  1340.2s  best 2121  (20080 evals, 4.5s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=10 repl=generational dec=semi init=random seed=3
+worker for pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=50 repl=generational dec=semi init=random seed=2 failed (exit 3221225786) - retrying
+
+[ 249/274]  1344.5s  best 2134  (20080 evals, 6.36s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=10 repl=generational dec=semi init=random seed=4
+[ 250/274]  1345.1s  best 2117  (20000 evals, 6.5s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=50 repl=generational dec=semi init=random seed=0
+[ 251/274]  1345.1s  best 2110  (20000 evals, 6.53s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=50 repl=generational dec=semi init=random seed=1
+[ 252/274]  1349.8s  best 2143  (20000 evals, 5.22s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=50 repl=generational dec=semi init=random seed=2
+[ 253/274]  1350.9s  best 2109  (20000 evals, 5.4s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=50 repl=generational dec=semi init=random seed=3
+[ 254/274]  1350.9s  best 2122  (20000 evals, 5.08s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=50 repl=generational dec=semi init=random seed=4
+[ 255/274]  1351.4s  best 2099  (20000 evals, 5.03s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=plus dec=semi init=random seed=0
+[ 256/274]  1356.2s  best 2146  (20000 evals, 5.19s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=plus dec=semi init=random seed=1
+[ 257/274]  1356.9s  best 2110  (20000 evals, 5.34s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=plus dec=semi init=random seed=2
+[ 258/274]  1356.9s  best 2112  (20000 evals, 5.25s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=plus dec=semi init=random seed=3
+[ 259/274]  1357.5s  best 2115  (20000 evals, 5.44s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=plus dec=semi init=random seed=4
+[ 260/274]  1362.1s  best 2089  (20092 evals, 4.63s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=seeded seed=0
+[ 261/274]  1362.1s  best 2099  (20092 evals, 4.49s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=seeded seed=2
+[ 262/274]  1362.6s  best 2099  (20092 evals, 4.4s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=seeded seed=1
+[ 263/274]  1362.6s  best 2098  (20092 evals, 4.35s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=seeded seed=3
+[ 264/274]  1366.2s  best 2099  (20092 evals, 3.75s)  pop=100 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=seeded seed=4
+[ 265/274]  1382.6s  best 2073  (12252 evals, 20.03s)  pop=100 gen=1000000000 evals=None sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=0
+[ 266/274]  1383.1s  best 2073  (12350 evals, 20.09s)  pop=100 gen=1000000000 evals=None sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=1
+[ 267/274]  1383.1s  best 2073  (12350 evals, 20.11s)  pop=100 gen=1000000000 evals=None sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=2
+[ 268/274]  1387.2s  best 2073  (12154 evals, 20.14s)  pop=100 gen=1000000000 evals=None sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=3
+[ 269/274]  1403.1s  best 2073  (12350 evals, 20.01s)  pop=100 gen=1000000000 evals=None sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=4
+[ 270/274]  1403.6s  best 2082  (111428 evals, 20.01s)  pop=100 gen=1000000000 evals=None sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=0
+[ 271/274]  1403.6s  best 2089  (111428 evals, 20.01s)  pop=100 gen=1000000000 evals=None sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=1
+[ 272/274]  1407.6s  best 2073  (112506 evals, 20.02s)  pop=100 gen=1000000000 evals=None sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=2
+[ 273/274]  1423.7s  best 2099  (115152 evals, 20.01s)  pop=100 gen=1000000000 evals=None sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=3
+[ 274/274]  1424.2s  best 2099  (115250 evals, 20.0s)  pop=100 gen=1000000000 evals=None sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=4
+all runs finished in 1424.2s
+Instance 'GA_task': 50 tasks, 10 resources, 550 operations, total work 15623
+operations per task: 11..11, operation time: 10..50
+resource load  : R1=1698  R2=1544  R3=1758  R4=1503  R5=1427  R6=1375  R7=2073  R8=1451  R9=1205  R10=1589
+task length    : min 255, mean 312.5, max 402
+lower bound    : 2073  (max resource load 2073, max task length 402)
+
+Constructive baselines (non-delay dispatching; chromosome decoded with both decoders):
+rule          semi     gap
+FIFO          2195    2195
+SPT           2198    2198
+LPT           2371    2371
+MWR           2137    2137
+LWR           2325    2325
+RANDOM x10  2187.2  2187.2
+random x50  2899.3  2214.4   (random permutations, mean)
+
+GA parameter study - 380 runs, lower bound 2073.  Each table: one sweep around the baseline
+  pop=100 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=0
+  columns: makespan mean / std / min / max over the seeds, LB% = runs that reached the lower bound,
+  evals->LB = mean evaluations until the lower bound was reached (successful runs only), evals->LB+10 likewise for makespan <= LB+10.
+
+=== gap/pop_size ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+20                2083.0    6.4  2074  2091    0%          -          4970   1110     40.6    2085.1
+50                2076.8    4.4  2073  2082   40%       5714          5157    416     41.9    2079.0
+100               2073.0    0.0  2073  2073  100%       3158          1688    204     39.8    2075.7
+200               2073.0    0.0  2073  2073  100%       3645          2299    100     38.7    2075.6
+400               2073.0    0.0  2073  2073  100%       6131          3823     50     38.9    2076.6
+
+=== gap/pm ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+0.0               2073.0    0.0  2073  2073  100%       1707          1100    204     38.8    2073.5
+0.05              2073.8    1.8  2073  2077   80%       1938          1276    204     40.3    2075.5
+0.2               2073.0    0.0  2073  2073  100%       3158          1688    204     39.8    2075.7
+0.5               2073.0    0.0  2073  2073  100%       1884          1158    204     37.7    2076.2
+1.0               2073.0    0.0  2073  2073  100%       4255          1629    204     37.0    2077.8
+
+=== gap/pc ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+0.0               2095.6    9.4  2081  2104    0%          -          3138    204     35.2    2098.2
+0.5               2076.4    5.3  2073  2085   60%      10031          1668    204     37.6    2079.8
+0.8               2073.0    0.0  2073  2073  100%       3158          1688    204     39.8    2075.7
+1.0               2073.0    0.0  2073  2073  100%       1903          1256    204     37.3    2076.4
+
+=== gap/selection ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+tournament k=2    2073.0    0.0  2073  2073  100%       2805          1707    204     37.1    2076.8
+tournament k=3    2073.0    0.0  2073  2073  100%       3158          1688    204     39.8    2075.7
+tournament k=5    2076.4    7.1  2073  2089   60%       1995          1080    204     38.0    2079.2
+tournament k=10   2077.2    6.8  2073  2089   40%       2697          1742    204     39.9    2081.4
+roulette          2083.4    9.3  2074  2099    0%          -         14114    204     38.2    2136.1
+rank              2073.0    0.0  2073  2073  100%       2707          1550    204     40.0    2077.1
+
+=== gap/crossover ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+pox               2073.0    0.0  2073  2073  100%       3158          1688    204     39.8    2075.7
+ppx               2084.4    6.8  2074  2092    0%          -          7548    204     43.3    2088.3
+ox                2074.8    2.2  2073  2078   40%       7695          4040    204     41.2    2088.9
+
+=== gap/mutation ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+swap              2073.0    0.0  2073  2073  100%       3158          1688    204     39.8    2075.7
+insert            2073.0    0.0  2073  2073  100%       2256          1394    204     43.0    2075.1
+invert            2073.0    0.0  2073  2073  100%       4157          1609    204     39.3    2082.0
+
+=== gap/mutation_moves ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+1                 2073.0    0.0  2073  2073  100%       3158          1688    204     39.8    2075.7
+3                 2073.0    0.0  2073  2073  100%       5235          1472    204     39.4    2077.6
+10                2073.0    0.0  2073  2073  100%       1982          1413    204     36.5    2078.4
+
+=== gap/elitism ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+elite 0           2073.0    0.0  2073  2073  100%       1820          1300    199     39.9    2075.2
+elite 1           2073.0    0.0  2073  2073  100%       2159          1229    202     38.2    2075.1
+elite 2           2073.0    0.0  2073  2073  100%       3158          1688    204     39.8    2075.7
+elite 10          2073.4    0.9  2073  2075   80%       1698          1162    222     36.4    2076.2
+elite 50          2076.6    6.1  2073  2087   60%       1717          1025    398     42.9    2078.0
+mu+lambda         2074.6    3.6  2073  2081   80%       7075          4300    199     36.1    2074.6
+
+=== gap/init ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+random            2073.0    0.0  2073  2073  100%       3158          1688    204     39.8    2075.7
+seeded            2073.0    0.0  2073  2073  100%       2805          1080    204     37.1    2076.0
+
+=== semi/pop_size ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+20                2133.4   39.4  2089  2175    0%          -             -   1110      4.1    2140.5
+50                2128.2   15.8  2116  2155    0%          -             -    416      3.7    2145.8
+100               2099.2    7.5  2089  2108    0%          -             -    204      3.7    2117.7
+200               2088.8   15.8  2073  2110   40%      13070         12377    100      3.7    2123.2
+400               2116.6   33.5  2073  2150   20%      18310         18310     50      3.8    2295.3
+
+=== semi/pm ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+0.0               2151.0   37.9  2112  2211    0%          -             -    204      4.8    2153.5
+0.05              2122.4   45.9  2082  2198    0%          -         15192    204      4.8    2127.6
+0.2               2099.2    7.5  2089  2108    0%          -             -    204      3.7    2117.7
+0.5               2103.6   19.8  2073  2127   20%      19504         18426    204      4.5    2145.4
+1.0               2097.6    9.9  2086  2108    0%          -             -    204      5.4    2184.8
+
+=== semi/pc ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+0.0               2166.8   33.4  2116  2209    0%          -             -    204      3.0    2176.1
+0.5               2114.0   30.6  2091  2165    0%          -             -    204      3.7    2124.6
+0.8               2099.2    7.5  2089  2108    0%          -             -    204      3.7    2117.7
+1.0               2086.6   14.6  2073  2108   40%      12007         10978    204      5.2    2120.8
+
+=== semi/selection ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+tournament k=2    2099.4   16.5  2073  2116   20%      15388         11076    204      4.4    2142.7
+tournament k=3    2099.2    7.5  2089  2108    0%          -             -    204      3.7    2117.7
+tournament k=5    2117.6   25.2  2087  2150    0%          -             -    204      3.9    2133.7
+tournament k=10   2127.6   18.3  2110  2156    0%          -             -    204      3.9    2146.8
+roulette          2213.6   21.5  2191  2249    0%          -             -    204      4.0    2487.7
+rank              2103.4   24.3  2073  2129   20%      11762         11664    204      4.4    2129.6
+
+=== semi/crossover ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+pox               2099.2    7.5  2089  2108    0%          -             -    204      3.7    2117.7
+ppx               2108.0    9.3  2094  2117    0%          -             -    204      6.7    2125.3
+ox                2139.2   25.2  2110  2168    0%          -             -    204      4.7    2156.5
+
+=== semi/mutation ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+swap              2099.2    7.5  2089  2108    0%          -             -    204      3.7    2117.7
+insert            2104.8   27.6  2086  2151    0%          -             -    204      4.2    2120.5
+invert            2160.0   43.2  2120  2234    0%          -             -    204      4.0    2229.4
+
+=== semi/mutation_moves ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+1                 2099.2    7.5  2089  2108    0%          -             -    204      3.7    2117.7
+3                 2109.4   10.1  2099  2120    0%          -             -    204      3.8    2136.7
+10                2119.0   22.5  2105  2159    0%          -             -    204      4.6    2157.3
+
+=== semi/elitism ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+elite 0           2086.4   14.2  2073  2107   40%      13050         12050    199      5.0    2110.8
+elite 1           2101.8   20.0  2073  2128   20%       8515          6733    202      4.7    2122.2
+elite 2           2099.2    7.5  2089  2108    0%          -             -    204      3.7    2117.7
+elite 10          2127.8   24.3  2108  2167    0%          -             -    222      4.6    2138.7
+elite 50          2120.2   13.8  2109  2143    0%          -             -    398      5.7    2128.4
+mu+lambda         2116.4   17.6  2099  2146    0%          -             -    199      5.2    2116.4
+
+=== semi/init ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+random            2099.2    7.5  2089  2108    0%          -             -    204      3.7    2117.7
+seeded            2096.8    4.4  2089  2099    0%          -             -    204      4.3    2111.2
+
+=== time-budget ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+gap               2073.0    0.0  2073  2073  100%       3158          1688    124     20.1    2076.5
+semi              2088.4   11.2  2073  2099   20%      36556         39741   1154     20.0    2104.8
+
+Best schedule of the study: makespan 2073 (lower bound 2073) from semi/pop_size = 200, seed 4, pop=200 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=4
+makespan 2073  (lower bound 2073, idle time 5107 = 24.6%)
+one character = 20.7 time units; letters/digits identify the task, '.' = idle
+R 1 |IInnxohhxfuuI....200hhhmmrq.eoqMMF944.r.77HHdd3MDDapBpp33cBzzzv22l.lEAAxxrrl...MppaaaIdwA..C2.fe.I...
+R 2 |g.d.NN....sd4...FF.........33uugxqqDkLLL11tt7ffccNsKNN0bbazDDuuHHHkkk...ssFFBB88...zlGGBBBfyyyb8KKt..
+R 3 |aavBBJFFf77t000EukkAArrDvCCe8alcsslfLI7755IIfeEwei880LLG5jo558...ABfHHHsG666NNMGyyz.........6ccc.....
+R 4 |iiHhh6m.hs88lNFF2......rK2ss9991hi..ayyppmB4aazgL.....kzzzg.....9tMdLLLccjeeFbII..yGgg77Hiik.6....K..
+R 5 |ppooHHHldd.3329993332bb........zzn.N.kAJr0cy...j88CHHH..Mhh22jj5nnnz......w55uuww...5E9rrCC7...00....
+R 6 |LAyy4...F..gntt55.......66vv....1wwoM.m....KKDttmmdhCJy...999LLiiiiMM..HHwLccjjFFA.AA...7Dv....II....
+R 7 |J44IIGIJLpphJJJoKlvvi366ty31dd3EEmmarrEEkqKqqsBxx2oovvsEEttjj97700F3hiegg55DDynN444i66NN88qqqII5b441.
+R 8 |GGl...JkG33aBBBgEj.....h.....222.11Kx..Ax88vvjjprr66mxd77....bbssLNNu88x.GG..Fi7nnn...ggJc66N00zz....
+R 9 |K0...xxyyzgKMnnpooxx.....m......gc0ssmc9j.....e5.....m..GG4nCCpvp.l11.ooqdaaf.....At331u...fffL.55...
+R10 |66NNvuKKrreeEEwwHH1CCuuJkkDA2DD44tpJJBCFFM........bbt7MMq9....99yywwCoBBkko...b999qqwwCC.....ennEE...
+written: results\ga\summary.txt, results\ga\best_schedule.txt, plots in results\ga

@@ -1,0 +1,167 @@
+Instance 'GA_task': 50 tasks, 10 resources, 550 operations, total work 15623
+operations per task: 11..11, operation time: 10..50
+resource load  : R1=1698  R2=1544  R3=1758  R4=1503  R5=1427  R6=1375  R7=2073  R8=1451  R9=1205  R10=1589
+task length    : min 255, mean 312.5, max 402
+lower bound    : 2073  (max resource load 2073, max task length 402)
+
+Constructive baselines (non-delay dispatching; chromosome decoded with both decoders):
+rule          semi     gap
+FIFO          2195    2195
+SPT           2198    2198
+LPT           2371    2371
+MWR           2137    2137
+LWR           2325    2325
+RANDOM x10  2187.2  2187.2
+random x50  2899.3  2214.4   (random permutations, mean)
+
+GA parameter study - 380 runs, lower bound 2073.  Each table: one sweep around the baseline
+  pop=100 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=gap init=random seed=0
+  columns: makespan mean / std / min / max over the seeds, LB% = runs that reached the lower bound,
+  evals->LB = mean evaluations until the lower bound was reached (successful runs only), evals->LB+10 likewise for makespan <= LB+10.
+
+=== gap/pop_size ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+20                2083.0    6.4  2074  2091    0%          -          4970   1110     40.6    2085.1
+50                2076.8    4.4  2073  2082   40%       5714          5157    416     41.9    2079.0
+100               2073.0    0.0  2073  2073  100%       3158          1688    204     39.8    2075.7
+200               2073.0    0.0  2073  2073  100%       3645          2299    100     38.7    2075.6
+400               2073.0    0.0  2073  2073  100%       6131          3823     50     38.9    2076.6
+
+=== gap/pm ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+0.0               2073.0    0.0  2073  2073  100%       1707          1100    204     38.8    2073.5
+0.05              2073.8    1.8  2073  2077   80%       1938          1276    204     40.3    2075.5
+0.2               2073.0    0.0  2073  2073  100%       3158          1688    204     39.8    2075.7
+0.5               2073.0    0.0  2073  2073  100%       1884          1158    204     37.7    2076.2
+1.0               2073.0    0.0  2073  2073  100%       4255          1629    204     37.0    2077.8
+
+=== gap/pc ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+0.0               2095.6    9.4  2081  2104    0%          -          3138    204     35.2    2098.2
+0.5               2076.4    5.3  2073  2085   60%      10031          1668    204     37.6    2079.8
+0.8               2073.0    0.0  2073  2073  100%       3158          1688    204     39.8    2075.7
+1.0               2073.0    0.0  2073  2073  100%       1903          1256    204     37.3    2076.4
+
+=== gap/selection ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+tournament k=2    2073.0    0.0  2073  2073  100%       2805          1707    204     37.1    2076.8
+tournament k=3    2073.0    0.0  2073  2073  100%       3158          1688    204     39.8    2075.7
+tournament k=5    2076.4    7.1  2073  2089   60%       1995          1080    204     38.0    2079.2
+tournament k=10   2077.2    6.8  2073  2089   40%       2697          1742    204     39.9    2081.4
+roulette          2083.4    9.3  2074  2099    0%          -         14114    204     38.2    2136.1
+rank              2073.0    0.0  2073  2073  100%       2707          1550    204     40.0    2077.1
+
+=== gap/crossover ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+pox               2073.0    0.0  2073  2073  100%       3158          1688    204     39.8    2075.7
+ppx               2084.4    6.8  2074  2092    0%          -          7548    204     43.3    2088.3
+ox                2074.8    2.2  2073  2078   40%       7695          4040    204     41.2    2088.9
+
+=== gap/mutation ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+swap              2073.0    0.0  2073  2073  100%       3158          1688    204     39.8    2075.7
+insert            2073.0    0.0  2073  2073  100%       2256          1394    204     43.0    2075.1
+invert            2073.0    0.0  2073  2073  100%       4157          1609    204     39.3    2082.0
+
+=== gap/mutation_moves ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+1                 2073.0    0.0  2073  2073  100%       3158          1688    204     39.8    2075.7
+3                 2073.0    0.0  2073  2073  100%       5235          1472    204     39.4    2077.6
+10                2073.0    0.0  2073  2073  100%       1982          1413    204     36.5    2078.4
+
+=== gap/elitism ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+elite 0           2073.0    0.0  2073  2073  100%       1820          1300    199     39.9    2075.2
+elite 1           2073.0    0.0  2073  2073  100%       2159          1229    202     38.2    2075.1
+elite 2           2073.0    0.0  2073  2073  100%       3158          1688    204     39.8    2075.7
+elite 10          2073.4    0.9  2073  2075   80%       1698          1162    222     36.4    2076.2
+elite 50          2076.6    6.1  2073  2087   60%       1717          1025    398     42.9    2078.0
+mu+lambda         2074.6    3.6  2073  2081   80%       7075          4300    199     36.1    2074.6
+
+=== gap/init ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+random            2073.0    0.0  2073  2073  100%       3158          1688    204     39.8    2075.7
+seeded            2073.0    0.0  2073  2073  100%       2805          1080    204     37.1    2076.0
+
+=== semi/pop_size ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+20                2133.4   39.4  2089  2175    0%          -             -   1110      4.1    2140.5
+50                2128.2   15.8  2116  2155    0%          -             -    416      3.7    2145.8
+100               2099.2    7.5  2089  2108    0%          -             -    204      3.7    2117.7
+200               2088.8   15.8  2073  2110   40%      13070         12377    100      3.7    2123.2
+400               2116.6   33.5  2073  2150   20%      18310         18310     50      3.8    2295.3
+
+=== semi/pm ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+0.0               2151.0   37.9  2112  2211    0%          -             -    204      4.8    2153.5
+0.05              2122.4   45.9  2082  2198    0%          -         15192    204      4.8    2127.6
+0.2               2099.2    7.5  2089  2108    0%          -             -    204      3.7    2117.7
+0.5               2103.6   19.8  2073  2127   20%      19504         18426    204      4.5    2145.4
+1.0               2097.6    9.9  2086  2108    0%          -             -    204      5.4    2184.8
+
+=== semi/pc ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+0.0               2166.8   33.4  2116  2209    0%          -             -    204      3.0    2176.1
+0.5               2114.0   30.6  2091  2165    0%          -             -    204      3.7    2124.6
+0.8               2099.2    7.5  2089  2108    0%          -             -    204      3.7    2117.7
+1.0               2086.6   14.6  2073  2108   40%      12007         10978    204      5.2    2120.8
+
+=== semi/selection ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+tournament k=2    2099.4   16.5  2073  2116   20%      15388         11076    204      4.4    2142.7
+tournament k=3    2099.2    7.5  2089  2108    0%          -             -    204      3.7    2117.7
+tournament k=5    2117.6   25.2  2087  2150    0%          -             -    204      3.9    2133.7
+tournament k=10   2127.6   18.3  2110  2156    0%          -             -    204      3.9    2146.8
+roulette          2213.6   21.5  2191  2249    0%          -             -    204      4.0    2487.7
+rank              2103.4   24.3  2073  2129   20%      11762         11664    204      4.4    2129.6
+
+=== semi/crossover ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+pox               2099.2    7.5  2089  2108    0%          -             -    204      3.7    2117.7
+ppx               2108.0    9.3  2094  2117    0%          -             -    204      6.7    2125.3
+ox                2139.2   25.2  2110  2168    0%          -             -    204      4.7    2156.5
+
+=== semi/mutation ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+swap              2099.2    7.5  2089  2108    0%          -             -    204      3.7    2117.7
+insert            2104.8   27.6  2086  2151    0%          -             -    204      4.2    2120.5
+invert            2160.0   43.2  2120  2234    0%          -             -    204      4.0    2229.4
+
+=== semi/mutation_moves ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+1                 2099.2    7.5  2089  2108    0%          -             -    204      3.7    2117.7
+3                 2109.4   10.1  2099  2120    0%          -             -    204      3.8    2136.7
+10                2119.0   22.5  2105  2159    0%          -             -    204      4.6    2157.3
+
+=== semi/elitism ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+elite 0           2086.4   14.2  2073  2107   40%      13050         12050    199      5.0    2110.8
+elite 1           2101.8   20.0  2073  2128   20%       8515          6733    202      4.7    2122.2
+elite 2           2099.2    7.5  2089  2108    0%          -             -    204      3.7    2117.7
+elite 10          2127.8   24.3  2108  2167    0%          -             -    222      4.6    2138.7
+elite 50          2120.2   13.8  2109  2143    0%          -             -    398      5.7    2128.4
+mu+lambda         2116.4   17.6  2099  2146    0%          -             -    199      5.2    2116.4
+
+=== semi/init ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+random            2099.2    7.5  2089  2108    0%          -             -    204      3.7    2117.7
+seeded            2096.8    4.4  2089  2099    0%          -             -    204      4.3    2111.2
+
+=== time-budget ===
+value               mean    std   min   max   LB%  evals->LB  evals->LB+10   gens  time[s]  pop mean
+gap               2073.0    0.0  2073  2073  100%       3158          1688    124     20.1    2076.5
+semi              2088.4   11.2  2073  2099   20%      36556         39741   1154     20.0    2104.8
+
+Best schedule of the study: makespan 2073 (lower bound 2073) from semi/pop_size = 200, seed 4, pop=200 gen=1000000000 evals=20000 sel=tournament(k=3) xo=pox(pc=0.8) mut=swap(pm=0.2) elite=2 repl=generational dec=semi init=random seed=4
+makespan 2073  (lower bound 2073, idle time 5107 = 24.6%)
+one character = 20.7 time units; letters/digits identify the task, '.' = idle
+R 1 |IInnxohhxfuuI....200hhhmmrq.eoqMMF944.r.77HHdd3MDDapBpp33cBzzzv22l.lEAAxxrrl...MppaaaIdwA..C2.fe.I...
+R 2 |g.d.NN....sd4...FF.........33uugxqqDkLLL11tt7ffccNsKNN0bbazDDuuHHHkkk...ssFFBB88...zlGGBBBfyyyb8KKt..
+R 3 |aavBBJFFf77t000EukkAArrDvCCe8alcsslfLI7755IIfeEwei880LLG5jo558...ABfHHHsG666NNMGyyz.........6ccc.....
+R 4 |iiHhh6m.hs88lNFF2......rK2ss9991hi..ayyppmB4aazgL.....kzzzg.....9tMdLLLccjeeFbII..yGgg77Hiik.6....K..
+R 5 |ppooHHHldd.3329993332bb........zzn.N.kAJr0cy...j88CHHH..Mhh22jj5nnnz......w55uuww...5E9rrCC7...00....
+R 6 |LAyy4...F..gntt55.......66vv....1wwoM.m....KKDttmmdhCJy...999LLiiiiMM..HHwLccjjFFA.AA...7Dv....II....
+R 7 |J44IIGIJLpphJJJoKlvvi366ty31dd3EEmmarrEEkqKqqsBxx2oovvsEEttjj97700F3hiegg55DDynN444i66NN88qqqII5b441.
+R 8 |GGl...JkG33aBBBgEj.....h.....222.11Kx..Ax88vvjjprr66mxd77....bbssLNNu88x.GG..Fi7nnn...ggJc66N00zz....
+R 9 |K0...xxyyzgKMnnpooxx.....m......gc0ssmc9j.....e5.....m..GG4nCCpvp.l11.ooqdaaf.....At331u...fffL.55...
+R10 |66NNvuKKrreeEEwwHH1CCuuJkkDA2DD44tpJJBCFFM........bbt7MMq9....99yywwCoBBkko...b999qqwwCC.....ennEE...
