@@ -1,0 +1,23 @@
+network : input(4) -> dense(8, relu) -> dense(8, relu) -> dense(3, softmax)   [139 trainable parameters]
+settings: hidden layers 8+8, epochs 500, learning rate 0.1, test fraction 0.2, standardisation on, seed 0
+data    : 120 training samples, 30 test samples (stratified split)
+training: 500 epochs of full-batch gradient descent in 0.17 s
+
+training set: loss 0.0429, accuracy 97.50%
+test set    : loss 0.1795, accuracy 93.33%  (28 of 30 correct)
+
+confusion matrix on the test set:
+true / predicted        setosa  versicolor   virginica
+setosa                      10           0           0
+versicolor                   0           9           1
+virginica                    0           1           9
+
+class          precision    recall        F1   samples
+setosa             1.000     1.000     1.000        10
+versicolor         0.900     0.900     0.900        10
+virginica          0.900     0.900     0.900        10
+
+misclassified test samples (2 of 30):
+line in file  sepal l. sepal w. petal l. petal w.   true        predicted     P(setosa)  P(versicolor)  P(virginica)
+          78       6.7      3.0      5.0      1.7   versicolor  virginica         0.000          0.347         0.653
+         107       4.9      2.5      4.5      1.7   virginica   versicolor        0.000          0.979         0.021

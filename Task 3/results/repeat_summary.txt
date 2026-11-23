@@ -1,0 +1,20 @@
+30 independent runs (seeds 0..29), each with its own stratified split and initial weights
+settings per run: hidden layers 8+8, epochs 500, learning rate 0.1, test fraction 0.2, standardisation on
+
+test accuracy  [%]: mean  95.0000   std  3.5826   min  86.6667   median  95.0000   max 100.0000
+train accuracy [%]: mean  98.7778   std  0.7170   min  97.5000   median  99.1667   max 100.0000
+test loss         : mean   0.1127   std  0.0734   min   0.0184   median   0.1033   max   0.3387
+train loss        : mean   0.0400   std  0.0093   min   0.0207   median   0.0403   max   0.0536
+
+misclassified test samples per run (of 30), number of runs: 0 wrong: 6x, 1 wrong: 9x, 2 wrong: 10x, 3 wrong: 4x, 4 wrong: 1x
+
+confusion matrix summed over all runs (900 test predictions):
+true / predicted        setosa  versicolor   virginica
+setosa                     300           0           0
+versicolor                   0         281          19
+virginica                    0          26         274
+
+class          precision    recall        F1   samples
+setosa             1.000     1.000     1.000       300
+versicolor         0.915     0.937     0.926       300
+virginica          0.935     0.913     0.924       300

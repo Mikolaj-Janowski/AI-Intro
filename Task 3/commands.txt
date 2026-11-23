@@ -1,0 +1,117 @@
+All entry points go through `main.py`. There are **five subcommands**.
+Run everything from the `Task 3` folder (the default data and output paths also work from elsewhere).
+
+---
+
+## 1. `data` — show the data set
+
+```powershell
+python main.py data
+python main.py data --all                       # print all 150 plants
+```
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--data PATH` | `data/iris.data` | Iris file in the UCI format (`sl,sw,pl,pw,class` per line) |
+| `--all` | off | Print every sample |
+
+---
+
+## 2. `train` — train one network and evaluate it
+
+```powershell
+python main.py train
+```
+
+Prints the data summary, the progress (loss / accuracy on the training and the test set), the final
+result, the confusion matrix and the misclassified test plants. Writes `<tag>_report.txt`,
+`<tag>_history.csv` (loss / accuracy after every epoch), `<tag>_model.npz` (weights + standardisation
+statistics, used by `predict`), `<tag>_curves.png`, `<tag>_confusion.png`.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--data PATH` | `data/iris.data` | Iris file |
+| `--hidden H1 H2` | `8 8` | Neurons in the first and the second hidden layer |
+| `--epochs N` | `500` | Gradient-descent steps; each one uses the whole training set |
+| `--lr F` | `0.1` | Learning rate (constant) |
+| `--test-size F` | `0.2` | Fraction of every class kept for testing |
+| `--no-standardize` | off | Feed the raw centimetres to the network |
+| `--seed N` | `0` | Seed of the train/test split and of the initial weights |
+| `--log-every N` | `50` | Progress line every N epochs |
+| `--out DIR` | `results` | Output folder |
+| `--tag NAME` | `seed<seed>` | File-name prefix |
+| `--no-plots` | off | Skip the PNGs |
+
+Examples:
+
+```powershell
+python main.py train --seed 3
+python main.py train --hidden 16 16 --lr 0.3 --epochs 1000 --tag wide
+python main.py train --hidden 4 4 --log-every 10
+python main.py train --no-standardize --seed 9 --tag raw_seed9      # a run that gets stuck at 33 %
+```
+
+---
+
+## 3. `predict` — classify one plant with a saved model
+
+```powershell
+python main.py predict 5.1 3.5 1.4 0.2          # sepal length, sepal width, petal length, petal width [cm]
+```
+
+Prints the three class probabilities and the predicted class. Needs a model written by `train`.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `SEPAL_LENGTH SEPAL_WIDTH PETAL_LENGTH PETAL_WIDTH` | required | The four measurements in cm |
+| `--model PATH` | `results/seed0_model.npz` | Model file written by `train` |
+
+Examples:
+
+```powershell
+python main.py predict 6.0 2.9 4.5 1.5
+python main.py predict 6.9 3.1 5.4 2.1 --model results/wide_model.npz
+```
+
+---
+
+## 4. `repeat` — many runs with different seeds
+
+```powershell
+python main.py repeat                           # 30 runs, seeds 0..29 (~5 s)
+```
+
+Every run draws a new train/test split and new initial weights. Prints one line per run and the
+mean / standard deviation / min / median / max of loss and accuracy, plus the confusion matrix summed
+over all runs. Writes `repeat_runs.csv`, `repeat_summary.txt`, `repeat_confusion.png`.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--runs N` | `30` | Number of runs (seeds `0 .. N-1`) |
+| `--data`, `--hidden`, `--epochs`, `--lr`, `--test-size`, `--no-standardize` | as in `train` | Settings used for every run |
+| `--out DIR` | `results` | Output folder |
+| `--no-plots` | off | Skip the PNG |
+
+Examples:
+
+```powershell
+python main.py repeat --runs 100
+python main.py repeat --hidden 16 16 --lr 0.3 --out results/wide
+python main.py repeat --no-standardize --out results/raw
+```
+
+---
+
+## 5. `gradcheck` — verify backpropagation
+
+```powershell
+python main.py gradcheck
+```
+
+Compares the gradient computed by backpropagation with central finite differences for every weight
+and bias of the network. Exit code 1 if they disagree.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--data`, `--hidden`, `--test-size`, `--no-standardize`, `--seed` | as in `train` | Network and data used for the check |
+| `--eps F` | `1e-6` | Finite-difference step |

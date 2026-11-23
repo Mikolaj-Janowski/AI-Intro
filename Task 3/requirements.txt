@@ -1,0 +1,4 @@
+# The network itself (matrices, random initial weights) needs NumPy only.
+numpy>=1.20
+# Only needed for the figures (learning curves, confusion matrix); everything else runs without it.
+matplotlib>=3.5
