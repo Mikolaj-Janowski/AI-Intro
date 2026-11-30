@@ -1,0 +1,21 @@
+Lab 4 – offline validation of fuzzy controllers
+==================================================
+
+Exercise 1 (stop before wall)
+  stopped           : True
+  final distance    : 0.546 m
+  steps             : 291
+  path end (x,y)    : (4.215378009408435e-16, 6.884234723584574)
+
+Exercise 2 (parking, prefer=right)
+  parked_in_slot    : True
+  final pose        : (1.248947056367553, 2.590110137068103, 0.09116679080216264)
+  steps             : 483
+  phase_counts      : {'align': 55, 'cruise': 259, 'done': 1, 'enter': 130, 'settle': 1, 'turn_in': 37}
+
+Exercise 2 (parking, prefer=left)
+  parked_in_slot    : False
+  final pose        : (1.9087176077486928e-15, 30.17172410980139, 1.5707963267948966)
+  steps             : 1500
+  phase_counts      : {'cruise': 1500}
+

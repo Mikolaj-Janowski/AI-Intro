@@ -1,0 +1,16 @@
+# Lab 4 – useful commands (PowerShell)
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Offline validation (no V-REP)
+cd Lab4
+python run_validation.py
+
+# Exercise 1 – open car_and_building.ttt, start simulation, then:
+cd Lab4
+python exercise1_stop.py
+
+# Exercise 2 – open Lab4/parking_tank.ttt, start simulation, then:
+cd Lab4
+python exercise2_park.py
