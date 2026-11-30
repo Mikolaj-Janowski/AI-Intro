@@ -4,11 +4,16 @@ Prerequisites
 -------------
 1. Open ``Lab4/parking_tank.ttt`` in V-REP / CoppeliaSim.
 2. Start the simulation (remote API listens on port 19999).
-3. From this folder: ``python exercise2_park.py``
+3. From this folder::
+
+       python exercise2_park.py              # prefer right (default)
+       python exercise2_park.py --side left
+       python exercise2_park.py --side right
 """
 
 from __future__ import annotations
 
+import argparse
 import time
 
 from fuzzy_park import SENSOR_NAMES, ParkingController
@@ -18,27 +23,38 @@ from vrep_common import connect, get_handles, make_tank, read_distances, stream_
 def main() -> None:
     import vrep
 
+    parser = argparse.ArgumentParser(description="Exercise 2 – fuzzy parking")
+    parser.add_argument(
+        "--side",
+        choices=("left", "right"),
+        default="right",
+        help="Which side to prefer when hunting for a bay (default: right)",
+    )
+    args = parser.parse_args()
+
     client_id = connect()
     vrep.simxStartSimulation(client_id, vrep.simx_opmode_blocking)
     tank = make_tank(client_id)
     handles = get_handles(client_id, SENSOR_NAMES, prefix="Proximity_sensor_")
     stream_proximity(client_id, handles)
 
-    controller = ParkingController(prefer_side="right")
-    print("Exercise 2: fuzzy parking. Ctrl+C to abort.")
+    controller = ParkingController(prefer_side=args.side)
+    print(f"Exercise 2: fuzzy parking (prefer={args.side}). Ctrl+C to abort.")
 
     try:
         while True:
             readings = read_distances(client_id, SENSOR_NAMES, handles, max_range=5.0)
             cmd = controller.compute(readings)
 
-            if cmd.phase == "done" or (abs(cmd.left) < 0.05 and abs(cmd.right) < 0.05 and cmd.phase == "settle"):
+            if cmd.phase in ("done", "missed"):
+                tank.stop()
+                summary = " ".join(f"{k}={readings[k]:.2f}" for k in SENSOR_NAMES)
                 if cmd.phase == "done":
-                    tank.stop()
                     print("PARKED")
-                    summary = " ".join(f"{k}={readings[k]:.2f}" for k in SENSOR_NAMES)
-                    print(summary)
-                    break
+                else:
+                    print("MISSED – stopped without a clear slot reading")
+                print(summary)
+                break
 
             tank.go()
             tank.leftvelocity = cmd.left

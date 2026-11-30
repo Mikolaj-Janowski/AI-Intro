@@ -9,13 +9,13 @@ Exercise 1 (stop before wall)
 
 Exercise 2 (parking, prefer=right)
   parked_in_slot    : True
-  final pose        : (1.248947056367553, 2.590110137068103, 0.09116679080216264)
-  steps             : 483
-  phase_counts      : {'align': 55, 'cruise': 259, 'done': 1, 'enter': 130, 'settle': 1, 'turn_in': 37}
+  final pose        : (1.2514192270781135, 2.9734511643096977, 0.33484630863994314)
+  steps             : 343
+  phase_counts      : {'align': 40, 'cruise': 157, 'done': 1, 'enter': 77, 'settle': 31, 'turn_in': 37}
 
 Exercise 2 (parking, prefer=left)
-  parked_in_slot    : False
-  final pose        : (1.9087176077486928e-15, 30.17172410980139, 1.5707963267948966)
-  steps             : 1500
-  phase_counts      : {'cruise': 1500}
+  parked_in_slot    : True
+  final pose        : (-2.332919985167593, 2.5752348709381065, 3.141705417703984)
+  steps             : 314
+  phase_counts      : {'align': 8, 'cruise': 156, 'done': 1, 'enter': 99, 'settle': 13, 'turn_in': 37}
 

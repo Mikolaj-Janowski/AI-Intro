@@ -46,13 +46,15 @@ def main() -> None:
             readings = read_distances(client_id, SENSOR_NAMES, handles, max_range=5.0)
             cmd = controller.compute(readings)
 
-            if cmd.phase == "done" or (abs(cmd.left) < 0.05 and abs(cmd.right) < 0.05 and cmd.phase == "settle"):
+            if cmd.phase in ("done", "missed"):
+                tank.stop()
+                summary = " ".join(f"{k}={readings[k]:.2f}" for k in SENSOR_NAMES)
                 if cmd.phase == "done":
-                    tank.stop()
                     print("PARKED")
-                    summary = " ".join(f"{k}={readings[k]:.2f}" for k in SENSOR_NAMES)
-                    print(summary)
-                    break
+                else:
+                    print("MISSED – stopped without a clear slot reading")
+                print(summary)
+                break
 
             tank.go()
             tank.leftvelocity = cmd.left

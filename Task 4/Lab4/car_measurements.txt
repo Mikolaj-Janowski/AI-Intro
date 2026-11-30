@@ -1,0 +1,20 @@
+parking_tank.ttt — car0..car7 world poses
+Source: live remote API (pose + local bbox, yaw-rotated AABB)
+Matches screenshot overlays (gamma / positions).
+
+name,x,y,z,gamma_deg,wx,wy,xmin,xmax,ymin,ymax,orientation
+car0,1.255,0.015,0.202,90.00,0.487,1.130,1.012,1.498,-0.550,0.580,RIGHT vertical
+car1,1.255,1.415,0.202,90.00,0.487,1.130,1.012,1.498,0.850,1.980,RIGHT vertical
+car2,1.255,4.615,0.202,90.00,0.487,1.130,1.012,1.498,4.050,5.180,RIGHT vertical
+car3,1.255,6.140,0.202,90.00,0.487,1.130,1.012,1.498,5.575,6.705,RIGHT vertical
+car4,-2.415,1.105,0.202,-180.00,1.130,0.487,-2.980,-1.850,0.862,1.348,LEFT horizontal
+car5,-2.415,1.830,0.202,-180.00,1.130,0.487,-2.980,-1.850,1.587,2.073,LEFT horizontal
+car6,-2.415,3.280,0.202,-180.00,1.130,0.487,-2.980,-1.850,3.037,3.523,LEFT horizontal
+car7,-2.415,4.055,0.202,-180.00,1.130,0.487,-2.980,-1.850,3.812,4.298,LEFT horizontal
+
+Marked bays (grey pads):
+  left:  x[-2.915,-1.915] y[2.000,3.000]   (between car5 and car6)
+  right: x[0.750,1.750]   y[2.535,3.535]   (between car1 and car2)
+
+Layout: 4+4 cars. LEFT = horizontal (γ≈±180°). RIGHT = vertical (γ=+90°).
+Tank body ≈ 1.25 x 0.60 m.

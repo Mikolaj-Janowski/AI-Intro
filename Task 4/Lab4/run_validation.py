@@ -1,4 +1,5 @@
 import os
+import shutil
 
 from simulate_2d import RESULTS, plot_membership, simulate_park, simulate_stop
 
@@ -14,9 +15,9 @@ for side in ("right", "left"):
     results[side] = simulate_park(path, prefer_side=side)
     print("EX2", side, {k: results[side][k] for k in results[side] if k != "phases"})
 
-# Prefer the successful side's figure as the main Exercise 2 plot.
+# Prefer the successful side's figure as the main Exercise 2 plot (keep both).
 best = "right" if results["right"]["parked_in_slot"] else "left"
-os.replace(
+shutil.copyfile(
     os.path.join(RESULTS, f"ex2_park_{best}.png"),
     os.path.join(RESULTS, "ex2_park_simulation.png"),
 )

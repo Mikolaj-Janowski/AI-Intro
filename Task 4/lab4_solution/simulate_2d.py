@@ -38,9 +38,9 @@ class TankState:
     x: float
     y: float
     theta: float  # heading, radians (0 = +X)
-    track: float = 0.55  # half-width used for differential drive
-    length: float = 1.6
-    width: float = 1.1
+    track: float = 0.55  # kinematic half-track (keeps turn_in ≈90°)
+    length: float = 1.25  # live tank body AABB
+    width: float = 0.60
     history: list[tuple[float, float, float]] = field(default_factory=list)
 
     def pose_step(self, v_left: float, v_right: float, dt: float) -> None:
@@ -186,19 +186,25 @@ def simulate_stop(out_path: str) -> dict:
 
 
 def _parking_obstacles() -> tuple[list[Box], list[Box]]:
+    # Live parking_tank.ttt (car0..car7 pose + local bbox, yaw-rotated).
+    # Right column: vertical cars (gamma=+90°, ~0.49 x 1.13).
+    # Left column:  horizontal cars (gamma=±180°, ~1.13 x 0.49).
     cars = [
-        Box(0.69, 1.82, -0.43, 0.38),   # car0
-        Box(0.69, 1.82, 0.97, 1.78),    # car1
-        Box(0.69, 1.82, 4.17, 4.98),    # car2
-        Box(0.69, 1.82, 5.70, 6.50),    # car3
-        Box(-2.78, -1.97, 0.54, 1.67),  # car4
-        Box(-2.78, -1.97, 1.27, 2.40),  # car5
-        Box(-2.78, -1.97, 2.72, 3.85),  # car6
-        Box(-2.78, -1.97, 3.49, 4.62),  # car7
+        # right vertical: car0, car1, car2, car3
+        Box(1.012, 1.498, -0.550, 0.580),
+        Box(1.012, 1.498, 0.850, 1.980),
+        Box(1.012, 1.498, 4.050, 5.180),
+        Box(1.012, 1.498, 5.575, 6.705),
+        # left horizontal: car4, car5, car6, car7
+        Box(-2.980, -1.850, 0.862, 1.348),
+        Box(-2.980, -1.850, 1.587, 2.073),
+        Box(-2.980, -1.850, 3.037, 3.523),
+        Box(-2.980, -1.850, 3.812, 4.298),
     ]
     slots = [
-        Box(-2.92, -1.92, 2.31, 2.81),  # left marked bay
-        Box(1.01, 1.51, 2.54, 3.54),    # right marked bay
+        # grey pads between the mid pairs (floor centers ~(-2.42,2.50)/(1.25,3.04))
+        Box(-2.915, -1.915, 2.000, 3.000),  # left marked bay
+        Box(0.750, 1.750, 2.535, 3.535),    # right marked bay
     ]
     return cars, slots
 
@@ -215,7 +221,7 @@ def simulate_park(out_path: str, prefer_side: str = "right") -> dict:
         cmd = controller.compute(readings)
         phases.append(cmd.phase)
         tank.pose_step(cmd.left, cmd.right, dt)
-        if cmd.phase == "done":
+        if cmd.phase in ("done", "missed"):
             break
 
     fig, ax = plt.subplots(figsize=(6.5, 8))
@@ -245,20 +251,38 @@ def simulate_park(out_path: str, prefer_side: str = "right") -> dict:
     ax.plot(xs, ys, "b-", lw=2, label="tank path")
     ax.plot(xs[0], ys[0], "go", label="start")
     ax.plot(xs[-1], ys[-1], "ro", label="end")
-    # Draw tank footprint at the end.
+
+    def _draw_pose(pose: tuple[float, float, float], color: str, lw: float = 1.5) -> None:
+        # Rectangle + nose mark so heading / non-holonomic motion is visible.
+        px, py, th = pose
+        c, s = math.cos(th), math.sin(th)
+        corners = np.array(
+            [
+                [-tank.length / 2, -tank.width / 2],
+                [tank.length / 2, -tank.width / 2],
+                [tank.length / 2, tank.width / 2],
+                [-tank.length / 2, tank.width / 2],
+                [-tank.length / 2, -tank.width / 2],
+            ]
+        )
+        rot = corners @ np.array([[c, s], [-s, c]])
+        ax.plot(rot[:, 0] + px, rot[:, 1] + py, color=color, lw=lw)
+        nose = 0.55 * tank.length
+        ax.plot(
+            [px, px + nose * c],
+            [py, py + nose * s],
+            color=color,
+            lw=lw,
+            solid_capstyle="round",
+        )
+
+    # Sample poses along the path (including spin-in-place turn_in).
     end = tank.history[-1]
-    c, s = math.cos(end[2]), math.sin(end[2])
-    corners = np.array(
-        [
-            [-tank.length / 2, -tank.width / 2],
-            [tank.length / 2, -tank.width / 2],
-            [tank.length / 2, tank.width / 2],
-            [-tank.length / 2, tank.width / 2],
-            [-tank.length / 2, -tank.width / 2],
-        ]
-    )
-    rot = corners @ np.array([[c, s], [-s, c]])
-    ax.plot(rot[:, 0] + end[0], rot[:, 1] + end[1], "r-", lw=2)
+    n = len(tank.history)
+    step = max(1, n // 18)
+    for i in range(0, n, step):
+        _draw_pose(tank.history[i], color="0.55", lw=1.0)
+    _draw_pose(end, color="r", lw=2.0)
     ax.set_aspect("equal")
     ax.set_xlabel("x [m]")
     ax.set_ylabel("y [m]")
@@ -270,20 +294,15 @@ def simulate_park(out_path: str, prefer_side: str = "right") -> dict:
     plt.close(fig)
 
     def overlaps(slot: Box, pose: tuple[float, float, float]) -> bool:
-        # Tank centre inside an expanded bay, or bay centre inside the tank AABB.
-        px, py, th = pose
-        if slot.xmin - 0.35 <= px <= slot.xmax + 0.35 and slot.ymin - 0.2 <= py <= slot.ymax + 0.2:
-            return True
-        c, s = math.cos(th), math.sin(th)
-        hx, hy = 0.5 * tank.length, 0.5 * tank.width
-        corners = [
-            (px + c * dx - s * dy, py + s * dx + c * dy)
-            for dx, dy in ((-hx, -hy), (hx, -hy), (hx, hy), (-hx, hy))
-        ]
-        xs, ys = zip(*corners)
-        return not (max(xs) < slot.xmin or min(xs) > slot.xmax or max(ys) < slot.ymin or min(ys) > slot.ymax)
+        # Tank centre must sit inside a modestly expanded marked bay.
+        px, py, _th = pose
+        return (
+            slot.xmin - 0.15 <= px <= slot.xmax + 0.15
+            and slot.ymin - 0.15 <= py <= slot.ymax + 0.15
+        )
 
-    parked = any(overlaps(slot, end) for slot in slots)
+    target = slots[0] if prefer_side == "left" else slots[1]
+    parked = overlaps(target, end)
     return {
         "parked_in_slot": parked,
         "final_pose": end,
