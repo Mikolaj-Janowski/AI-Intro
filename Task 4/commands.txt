@@ -1,16 +1,39 @@
-# Lab 4 – useful commands (PowerShell)
+# Lab 4 – commands (PowerShell)
+# Run from: E:\Tasks\AI INTRO\Task 4   (or the cloned Task 4 folder)
 
-# Install dependencies
+# ---------------------------------------------------------------------------
+# One-time: install Python deps + CoppeliaSim Edu
+# ---------------------------------------------------------------------------
 pip install -r requirements.txt
 
-# Offline validation (no V-REP)
+powershell -ExecutionPolicy Bypass -File .\install_coppeliasim.ps1
+
+# User-local install (no Admin) if Program Files is blocked:
+# powershell -ExecutionPolicy Bypass -File .\install_coppeliasim.ps1 -InstallDir "$env:LOCALAPPDATA\CoppeliaSimEdu"
+
+# ---------------------------------------------------------------------------
+# Exercise 1 – stop before the wall
+# Scene: car_and_building.ttt
+# ---------------------------------------------------------------------------
+cd Lab4
+Start-Process "C:\Program Files\CoppeliaRobotics\CoppeliaSimEdu\coppeliaSim.exe" "..\car_and_building.ttt"
+# wait until CoppeliaSim finishes loading, then:
+python exercise1_stop.py
+# (script starts the simulation; tank drives forward and stops before the wall)
+# Close CoppeliaSim WITHOUT saving when finished.
+
+# ---------------------------------------------------------------------------
+# Exercise 2 – park in a marked bay
+# Scene: Lab4\parking_tank.ttt
+# ---------------------------------------------------------------------------
+cd Lab4
+Start-Process "C:\Program Files\CoppeliaRobotics\CoppeliaSimEdu\coppeliaSim.exe" ".\parking_tank.ttt"
+# wait until CoppeliaSim finishes loading, press Play (or the script may start it), then:
+python exercise2_park.py
+# Close CoppeliaSim WITHOUT saving when finished.
+
+# ---------------------------------------------------------------------------
+# Offline check (no CoppeliaSim needed)
+# ---------------------------------------------------------------------------
 cd Lab4
 python run_validation.py
-
-# Exercise 1 – open car_and_building.ttt, start simulation, then:
-cd Lab4
-python exercise1_stop.py
-
-# Exercise 2 – open Lab4/parking_tank.ttt, start simulation, then:
-cd Lab4
-python exercise2_park.py

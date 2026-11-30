@@ -37,9 +37,15 @@ From `IAI_4.docx`:
 pip install -r requirements.txt
 ```
 
-You also need **V-REP 3.x** or **CoppeliaSim** that can open the provided `.ttt`
-files. Each scene starts a remote API server on port **19999** when the
-simulation is running.
+**CoppeliaSim Edu V4.10.0** is installed at:
+
+`C:\Program Files\CoppeliaRobotics\CoppeliaSimEdu\coppeliaSim.exe`
+
+(Installer saved under `%USERPROFILE%\Downloads\CoppeliaSim\`.)
+
+Legacy remote API listens on ports **19997** and **19999**. The lab clients use
+**19999**. `Lab4/remoteApi.dll` was updated to the 64-bit CoppeliaSim build
+(original kept as `remoteApi.dll.bak_lab`).
 
 ## Run offline validation (no simulator)
 

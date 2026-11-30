@@ -16,12 +16,15 @@ from vrep_common import connect, get_handles, make_tank, read_distances, stream_
 
 
 def main() -> None:
+    import vrep
+
     client_id = connect()
+    vrep.simxStartSimulation(client_id, vrep.simx_opmode_blocking)
     tank = make_tank(client_id)
     handles = get_handles(client_id, SENSOR_NAMES, prefix="Proximity_sensor_")
     stream_proximity(client_id, handles)
 
-    controller = ParkingController(prefer_side="auto")
+    controller = ParkingController(prefer_side="right")
     print("Exercise 2: fuzzy parking. Ctrl+C to abort.")
 
     try:
