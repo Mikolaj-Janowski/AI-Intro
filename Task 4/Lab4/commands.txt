@@ -13,4 +13,6 @@ python exercise1_stop.py
 
 # Exercise 2 – open Lab4/parking_tank.ttt, start simulation, then:
 cd Lab4
-python exercise2_park.py
+python exercise2_park.py                 # prefer right (default)
+python exercise2_park.py --side right    # prefer right bay
+python exercise2_park.py --side left     # prefer left bay

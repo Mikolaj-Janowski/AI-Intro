@@ -172,22 +172,22 @@ class ParkingController:
         if self.phase == "cruise":
             self._cruise_ticks += 1
 
-            # Require a clear blocked→open transition on the preferred side,
-            # and ignore the first moments when the scene is still settling.
-            if self._cruise_ticks > 15 and watch < 1.15:
-                self._side_was_blocked = True
-
-            # Prefer a fully open side (both forward and rear lateral rays).
+            # Side-front ray only: requiring both front+rear open misses the bay,
+            # because ES/WS still see the previous car while EN/WN already sees the gap.
             side_front = readings["WN"] if self.prefer_side == "left" else readings["EN"]
             side_rear = readings["WS"] if self.prefer_side == "left" else readings["ES"]
-            fully_open = side_front > 2.2 and side_rear > 2.2
 
-            if self._side_was_blocked and fully_open and front > 1.0:
+            if self._cruise_ticks > 15 and side_front < 1.15:
+                self._side_was_blocked = True
+
+            gap_seen = side_front > 2.2
+            if self._side_was_blocked and gap_seen and front > 0.9:
                 self._gap_ticks += 1
             else:
                 self._gap_ticks = 0
 
-            if self._gap_ticks >= 8:
+            # Need enough consecutive open frames to ignore brief sensor glitches.
+            if self._gap_ticks >= 6:
                 self.target_side = "left" if self.prefer_side == "left" else "right"
                 if self.prefer_side == "auto":
                     self.target_side = "left" if left > right else "right"
@@ -202,10 +202,15 @@ class ParkingController:
             return WheelCommand(self._clip(speed + turn), self._clip(speed - turn), self.phase)
 
         if self.phase == "align":
-            # Creep forward to the middle of the bay before turning in.
+            # Creep until the rear side ray clears the previous car (bay centre),
+            # or the next car starts closing the front side ray, then turn in.
             self._turn_ticks += 1
-            speed = min(self._speed(front), 1.6)
-            if self._turn_ticks >= 55 or front < 1.05:
+            side_front = readings["WN"] if self.target_side == "left" else readings["EN"]
+            side_rear = readings["WS"] if self.target_side == "left" else readings["ES"]
+            speed = min(self._speed(front), 1.35)
+            rear_clear = side_rear > 1.85
+            next_car = side_front < 1.6
+            if rear_clear or next_car or self._turn_ticks >= 40 or front < 1.05:
                 self.phase = "turn_in"
                 self._turn_ticks = 0
             return WheelCommand(speed, speed, self.phase)
@@ -216,28 +221,36 @@ class ParkingController:
                 cmd = WheelCommand(-4.0, 4.0, self.phase)
             else:
                 cmd = WheelCommand(4.0, -4.0, self.phase)
-            if self._turn_ticks >= 36:
+            if self._turn_ticks >= 38:
                 self.phase = "enter"
                 self._enter_ticks = 0
             return cmd
 
         if self.phase == "enter":
             self._enter_ticks += 1
-            if self.target_side == "left":
-                wall_a, wall_b = readings["EN"], readings["ES"]
+            # After a right turn into the bay the flanking cars are left/right.
+            left_wall = self._min(readings, "WN", "WS")
+            right_wall = self._min(readings, "EN", "ES")
+            align = left_wall - right_wall
+            depth = front
+            speed, turn = self._slot(max(depth, 1.2), align)
+            # Keep moving into the slot until the sides close in.
+            if min(left_wall, right_wall) > 2.0:
+                speed = max(speed, 1.8)
             else:
-                wall_a, wall_b = readings["WN"], readings["WS"]
-            align = wall_a - wall_b
-            # While sliding into the bay the free depth is often large; keep rolling.
-            speed, turn = self._slot(max(front, 1.6), align)
-            speed = max(speed, 1.6)
+                speed = max(speed, 0.9)
 
-            walls_close = min(wall_a, wall_b) < 1.35
-            deep_enough = self._enter_ticks >= 70 and walls_close
-            timeout = self._enter_ticks > 130
+            walls_close = min(left_wall, right_wall) < 1.4
+            deep_enough = self._enter_ticks >= 45 and walls_close
+            # Only time out into settle if we actually see bay walls.
+            timeout = self._enter_ticks > 160 and walls_close
+            missed = self._enter_ticks > 160 and not walls_close
             if deep_enough or timeout:
                 self.phase = "settle"
                 self._settle_ticks = 0
+            elif missed:
+                # Overshot / wrong gap – stop rather than claim PARKED in open space.
+                return WheelCommand(0.0, 0.0, "missed")
 
             return WheelCommand(
                 self._clip(speed + 0.7 * turn),
@@ -246,15 +259,16 @@ class ParkingController:
             )
 
         self._settle_ticks += 1
-        if self.target_side == "left":
-            wall_a, wall_b = readings["EN"], readings["ES"]
-        else:
-            wall_a, wall_b = readings["WN"], readings["WS"]
-        align = wall_a - wall_b
+        left_wall = self._min(readings, "WN", "WS")
+        right_wall = self._min(readings, "EN", "ES")
+        align = left_wall - right_wall
         speed, turn = self._slot(front, align)
 
-        if abs(align) < 0.3 or self._settle_ticks > 45:
+        in_bay = min(left_wall, right_wall) < 1.6
+        if (abs(align) < 0.35 and in_bay) or (self._settle_ticks > 50 and in_bay):
             return WheelCommand(0.0, 0.0, "done")
+        if self._settle_ticks > 50 and not in_bay:
+            return WheelCommand(0.0, 0.0, "missed")
 
         return WheelCommand(
             self._clip(0.45 * speed + 0.55 * turn),
