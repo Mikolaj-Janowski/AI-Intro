@@ -212,7 +212,7 @@ def _parking_obstacles() -> tuple[list[Box], list[Box]]:
 def simulate_park(out_path: str, prefer_side: str = "right") -> dict:
     cars, slots = _parking_obstacles()
     tank = TankState(x=0.0, y=-1.0, theta=math.pi / 2)
-    controller = ParkingController(prefer_side=prefer_side)
+    controller = ParkingController(prefer_side=prefer_side, live=False)
     dt = 0.05
     phases = []
 
