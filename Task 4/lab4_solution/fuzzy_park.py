@@ -112,12 +112,15 @@ class WheelCommand:
 
 
 class ParkingController:
-    def __init__(self, prefer_side: str = "right") -> None:
+    def __init__(self, prefer_side: str = "right", live: bool = False) -> None:
         # right face ≈1.0 m (vertical cars); left face ≈1.85 m (horizontal cars).
+        # live=True: CoppeliaSim ultrasonics + slower effective speed need
+        # different gap/enter timing than the offline AABB ray model.
         self.cruise = build_cruise_system()
         self.avoid = build_avoid_system()
         self.slot = build_slot_system()
         self.prefer_side = prefer_side
+        self.live = live
         self.reset()
 
     def reset(self) -> None:
@@ -135,6 +138,7 @@ class ParkingController:
         self._cruise_ticks = 0
         self._side_baseline: float | None = None
         self._saw_slot = False
+        self._enter_depth_ok = False
 
     @staticmethod
     def _min(readings: dict[str, float], *names: str) -> float:
@@ -164,8 +168,9 @@ class ParkingController:
     def _side_thresholds(self) -> tuple[float, float]:
         default = 1.85 if self.prefer_side == "left" else 1.05
         baseline = self._side_baseline if self._side_baseline is not None else default
-        blocked = baseline + 0.30
-        opened = min(4.7, max(baseline + 1.20, baseline * 1.60))
+        blocked = baseline + 0.35
+        # Live ultrasonics jump to ~5 m in a gap; keep open clearly above the curb.
+        opened = min(4.5, max(baseline + 1.0, 2.2))
         return blocked, opened
 
     def _bay_walls(self, readings: dict[str, float]) -> tuple[float, float]:
@@ -174,6 +179,30 @@ class ParkingController:
             self._min(readings, "WN", "WS"),
             self._min(readings, "EN", "ES"),
         )
+
+    def _gap_hold_ticks(self) -> int:
+        # Leading-edge is near the mouth; hold forward into bay centre.
+        # Live right: keep this short — long holds push the tank past the pad
+        # before turn-in (bay centre ≈ y=3.04).
+        if self.prefer_side == "left":
+            return 55
+        return 28 if self.live else 28
+
+    def _turn_complete(self, readings: dict[str, float], front: float) -> bool:
+        """Live: finish spin when nose points into the target bay."""
+        en, es = readings["EN"], readings["ES"]
+        wn = readings["WN"]
+        if self.target_side == "right":
+            # Face east: EN/ES→south, WN/WS→north.
+            south = min(en, es)
+            north = wn
+            flanks_ok = south < 2.0 and north < 2.6
+            nose_ok = 0.9 < front < 2.8
+            return flanks_ok and nose_ok
+        # Face west: EN→north, WN→south.
+        flanks_ok = en < 2.2 and wn < 2.2
+        nose_ok = 0.8 < front < 2.8
+        return flanks_ok and nose_ok
 
     def compute(self, readings: dict[str, float]) -> WheelCommand:
         for name in SENSOR_NAMES:
@@ -191,45 +220,94 @@ class ParkingController:
         if self.phase == "cruise":
             self._cruise_ticks += 1
 
-            # Only learn baseline from the preferred curb distance band.
-            lo, hi = (1.3, 2.4) if self.prefer_side == "left" else (0.55, 1.6)
+            # Learn baseline only while actually alongside the preferred curb.
+            lo, hi = (1.2, 2.6) if self.prefer_side == "left" else (0.5, 1.7)
             if lo < watch < hi:
                 if self._side_baseline is None:
                     self._side_baseline = watch
                 else:
                     self._side_baseline = 0.88 * self._side_baseline + 0.12 * watch
-                if self._cruise_ticks > 15:
+                if self._cruise_ticks > 10:
                     self._side_was_blocked = True
                     self._block_ticks += 1
 
             blocked_at, open_at = self._side_thresholds()
+            # "Scene still alive" — when CoppeliaSim is stopped every sensor
+            # reports max range and used to falsely leave cruise.
+            lot_alive = min(front, left, right) < 4.0
 
             if self.prefer_side == "left":
-                # Narrow bay is invisible to dual rays from the corridor. Detect the
-                # rising edge on WN after a solid car stretch, then open-loop cruise
-                # ~0.9 m into the bay before turning (sensors flicker through the gap).
-                if not self._in_pulse:
-                    if side_front < blocked_at:
-                        self._front_seen = True
-                    elif (
-                        self._front_seen
-                        and self._block_ticks >= 25
-                        and side_front > open_at
+                # Left side rays never open through the ~0.96 m bay (WS stays
+                # max-range). Offline: timed curb commit. Live: NW jumps to
+                # max-range at ≈y=2.25 (south half of the marked left pad);
+                # hold a little forward into the bay centre (~y=2.5).
+                if self.live:
+                    nw = readings["NW"]
+                    if not self._in_pulse:
+                        if (
+                            lot_alive
+                            and self._side_was_blocked
+                            and self._block_ticks >= 25
+                            and nw > 3.5
+                            and 1.60 <= side_front <= 2.35
+                            and front > 1.0
+                        ):
+                            self._in_pulse = True
+                            self._gap_ticks = 0
+                    else:
+                        self._gap_ticks += 1
+                    # NW opens ≈y=2.25; ~8 ticks at cruise ≈ bay centre 2.5.
+                    ready = self._in_pulse and self._gap_ticks >= 8
+                else:
+                    need_blocks = 95
+                    ready = (
+                        lot_alive
+                        and self._block_ticks >= need_blocks
+                        and 1.55 <= side_front <= 2.45
+                        and front > 1.0
+                    )
+            else:
+                # Right bay (~2.1 m): offline thin AABB rays can clear both side
+                # sensors together. Live ultrasonics almost never do — use the
+                # leading edge (EN opens while ES still sees the previous car)
+                # then open-loop hold into the bay centre.
+                if not self.live:
+                    fully_open = side_front > open_at and side_rear > open_at
+                    if (
+                        self._side_was_blocked
+                        and self._block_ticks >= 8
+                        and fully_open
                         and front > 1.0
                     ):
-                        self._in_pulse = True
+                        self._gap_ticks += 1
+                    else:
                         self._gap_ticks = 0
+                    ready = self._gap_ticks >= 8
                 else:
-                    self._gap_ticks += 1
-                # Edge opens ~1.07 m; bay centre is ~2.50 m → hold ~1.4 m.
-                ready = self._in_pulse and self._gap_ticks >= 72
-            else:
-                fully_open = side_front > open_at and side_rear > open_at
-                if self._side_was_blocked and self._block_ticks >= 8 and fully_open and front > 1.0:
-                    self._gap_ticks += 1
-                else:
-                    self._gap_ticks = 0
-                ready = self._gap_ticks >= 8
+                    min_block = 12
+                    if not self._in_pulse:
+                        if side_front < blocked_at:
+                            self._front_seen = True
+                        elif (
+                            self._front_seen
+                            and self._side_was_blocked
+                            and self._block_ticks >= min_block
+                            and side_front > open_at
+                            and side_rear < blocked_at + 0.45
+                            and front > 0.9
+                            and lot_alive
+                        ):
+                            self._in_pulse = True
+                            self._gap_ticks = 0
+                    else:
+                        self._gap_ticks += 1
+                        if (
+                            side_front < blocked_at
+                            and self._gap_ticks < int(0.45 * self._gap_hold_ticks())
+                        ):
+                            self._in_pulse = False
+                            self._gap_ticks = 0
+                    ready = self._in_pulse and self._gap_ticks >= self._gap_hold_ticks()
 
             if ready:
                 self.target_side = "left" if self.prefer_side == "left" else "right"
@@ -239,27 +317,59 @@ class ParkingController:
                 self._turn_ticks = 0
 
             speed = self._speed(front)
-            turn = self._turn(left, right) * 0.55
+            # Live NE/NW often graze car corners at ~1.5 m, which keeps the
+            # fuzzy cruise speed stuck on "slow" and the tank never reaches the
+            # bay. Push a corridor speed once alongside the curb.
+            if self.live:
+                if self._in_pulse:
+                    speed = max(speed, 3.5)
+                elif self._side_was_blocked and front > 1.0:
+                    speed = max(speed, 3.2)
+            elif self._in_pulse:
+                speed = max(speed, 2.4)
+            turn = self._turn(left, right) * 0.35
             return WheelCommand(self._clip(speed + turn), self._clip(speed - turn), self.phase)
 
         if self.phase == "align":
             self._turn_ticks += 1
-            speed = min(self._speed(front), 1.6)
-            # Left open-loop hold already ends at the bay mouth.
-            align_need = 8 if self.target_side == "left" else 40
+            speed = min(max(self._speed(front), 1.2), 2.2)
+            # Live right already held into the mouth — spin immediately.
+            if self.live:
+                align_need = 6 if self.target_side == "left" else 3
+            else:
+                align_need = 10 if self.target_side == "left" else 18
             if self._turn_ticks >= align_need or front < 1.05:
                 self.phase = "turn_in"
                 self._turn_ticks = 0
-            return WheelCommand(speed, speed, self.phase)
+                # Fall through to turn_in on the same tick.
+            else:
+                return WheelCommand(speed, speed, self.phase)
 
         if self.phase == "turn_in":
             self._turn_ticks += 1
-            if self.target_side == "left":
-                cmd = WheelCommand(-4.0, 4.0, self.phase)
+            if self.live:
+                # Measured ≈1.2–1.7° per tick at spin=5; old 40-tick cutoff
+                # left the nose at ~45–70° so enter drove past / along the lot.
+                spin = 5.5
+                # ≈90° in-place. Left overshoots past west if spun too long.
+                need = 72 if self.target_side == "left" else 88
+                min_spin = int(0.78 * need)
             else:
-                cmd = WheelCommand(4.0, -4.0, self.phase)
-            # ~90° with track=0.55, wheel cmd ±4, dt=0.05.
-            if self._turn_ticks >= 36:
+                need = 36
+                spin = 4.0
+                min_spin = need
+            if self.target_side == "left":
+                cmd = WheelCommand(-spin, spin, self.phase)
+            else:
+                cmd = WheelCommand(spin, -spin, self.phase)
+            finished = self._turn_ticks >= need
+            if (
+                self.live
+                and self._turn_ticks >= min_spin
+                and self._turn_complete(readings, front)
+            ):
+                finished = True
+            if finished:
                 self.phase = "enter"
                 self._enter_ticks = 0
             return cmd
@@ -270,32 +380,54 @@ class ParkingController:
             align = wall_a - wall_b
             speed, turn = self._slot(max(front, 1.6), align)
 
-            walls_close = min(wall_a, wall_b) < 1.15
-            if walls_close:
+            # Offline: tick/walls heuristic. Live: body-fixed flank pair that
+            # matches a squared-up bay (corridor scrapes must not count).
+            if not self.live:
+                walls_close = min(wall_a, wall_b) < 1.6
+                if walls_close:
+                    self._saw_slot = True
+            elif self._live_in_bay(readings):
                 self._saw_slot = True
 
             if self.target_side == "left":
-                # Angled front rays hit the horizontal car noses (~1.7 m) before
-                # the tank is in the bay, so ignore front and push open-loop.
-                speed = 3.8
-                turn = 0.0
-                turn_gain = 0.0
-                if self._enter_ticks >= 85:
-                    self._saw_slot = True
-                deep_enough = self._enter_ticks >= 100
-                max_enter = 110
-            else:
-                speed = max(speed, 2.4 if front > 1.5 else 1.7)
-                deep_enough = self._enter_ticks >= 55 and walls_close
-                max_enter = 85
-                if not walls_close:
-                    turn_gain = 0.12
-                elif front > 1.8:
-                    turn_gain = 0.25
+                if self.live:
+                    # ~2.4 m from corridor into left pad centre.
+                    speed = 3.2
+                    turn = 0.0
+                    turn_gain = 0.0
+                    # Do not stop early on flanks — mouth scrapes look similar.
+                    deep_enough = self._enter_ticks >= 82
+                    max_enter = 100
                 else:
-                    turn_gain = 0.55
+                    speed = 3.8
+                    turn = 0.0
+                    turn_gain = 0.0
+                    if self._enter_ticks >= 85:
+                        self._saw_slot = True
+                    deep_enough = self._enter_ticks >= 100
+                    max_enter = 110
+            else:
+                if self.live:
+                    # Must reach x≈1.25; flank sight alone is still at the mouth.
+                    speed = max(speed, 3.0)
+                    turn_gain = 0.2
+                    deep_enough = self._enter_ticks >= 68
+                    max_enter = 90
+                else:
+                    speed = max(speed, 2.4)
+                    turn_gain = 0.35
+                    if self._enter_ticks >= 45:
+                        self._saw_slot = True
+                    deep_enough = self._enter_ticks >= 70
+                    max_enter = 100
 
             if deep_enough or self._enter_ticks > max_enter:
+                if self.live:
+                    self._enter_depth_ok = self._enter_ticks >= (
+                        75 if self.target_side == "left" else 60
+                    )
+                else:
+                    self._enter_depth_ok = True
                 self.phase = "settle"
                 self._settle_ticks = 0
 
@@ -310,16 +442,31 @@ class ParkingController:
         align = wall_a - wall_b
         speed, turn = self._slot(front, align)
 
-        in_slot = self._saw_slot and min(wall_a, wall_b) < 1.5
-        if in_slot and abs(align) < 0.5 and self._settle_ticks > 12:
+        if self.live:
+            if self._live_in_bay(readings) and self._enter_depth_ok:
+                self._saw_slot = True
+        elif min(wall_a, wall_b) < 1.6 and max(wall_a, wall_b) < 3.0 and front < 2.4:
+            self._saw_slot = True
+
+        in_slot = self._saw_slot
+        if in_slot and self._settle_ticks > 18:
             return WheelCommand(0.0, 0.0, "done")
-        if in_slot and self._settle_ticks > 30:
+        if in_slot and abs(align) < 0.7 and min(wall_a, wall_b) < 2.0 and self._settle_ticks > 10:
             return WheelCommand(0.0, 0.0, "done")
-        if self._settle_ticks > 60:
-            return WheelCommand(0.0, 0.0, "missed" if not in_slot else "done")
+        if self._settle_ticks > 55:
+            return WheelCommand(0.0, 0.0, "done" if in_slot else "missed")
 
         return WheelCommand(
-            self._clip(0.45 * speed + 0.55 * turn),
-            self._clip(0.45 * speed - 0.55 * turn),
+            self._clip(0.35 * speed + 0.40 * turn),
+            self._clip(0.35 * speed - 0.40 * turn),
             self.phase,
         )
+
+    def _live_in_bay(self, readings: dict[str, float]) -> bool:
+        """True when opposing bay flanks are visible after turn-in."""
+        # Painted pads have no back wall — front may read max-range when parked.
+        # Right (face east): WN≈north car, ES≈south car.
+        # Left  (face west): WN≈south car, EN≈north car (WS is unreliable).
+        if self.target_side == "right":
+            return readings["WN"] < 1.75 and readings["ES"] < 1.75
+        return readings["WN"] < 1.75 and readings["EN"] < 1.75

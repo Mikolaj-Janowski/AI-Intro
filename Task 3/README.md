@@ -16,6 +16,7 @@ optional and only used for the figures.
 ```
 main.py                 command-line interface (data / train / predict / repeat / gradcheck)
 commands.txt            every option of every subcommand
+DOCUMENTATION.md        full walkthrough: the concepts from zero and every function with its code
 data/iris.data          the Iris data set (unmodified file from the UCI Machine Learning Repository)
 lab3/data.py            reader, stratified train/test split, standardisation, one-hot encoding
 lab3/network.py         the neural network: forward pass, backpropagation, gradient descent, gradient check

@@ -38,7 +38,7 @@ def main() -> None:
     handles = get_handles(client_id, SENSOR_NAMES, prefix="Proximity_sensor_")
     stream_proximity(client_id, handles)
 
-    controller = ParkingController(prefer_side=args.side)
+    controller = ParkingController(prefer_side=args.side, live=True)
     print(f"Exercise 2: fuzzy parking (prefer={args.side}). Ctrl+C to abort.")
 
     try:
