@@ -1,3 +1,11 @@
+.gitignore
 __pycache__/
 *.py[cod]
-_tmp_*.png
+
+# Lab4 local probes / scratch
+Task 4/Lab4/_dbg_*.py
+Task 4/Lab4/_live_*.py
+Task 4/Lab4/_diag_*.py
+Task 4/Lab4/_tmp_*.png
+Task 4/Lab4/_t_*.png
+Task 4/DOCUMENTATION.md

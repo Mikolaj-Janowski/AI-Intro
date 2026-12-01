@@ -257,7 +257,8 @@ Task 4/
 │   ├── parking_tank.ttt       # Ex2 scene
 │   ├── requirements.txt
 │   ├── commands.txt
-│   └── car_measurements.txt   # measured car boxes
+│   ├── car_measurements.txt   # measured car boxes
+│   └── _live_*.py / _dbg_*.py # development probes (not needed to run labs)
 └── lab4_solution/             # synced copy of the Python modules
 ```
 
@@ -461,15 +462,13 @@ After the tank has turned into the bay, “left” and “right” relative to t
 should see the cars that bound the slot. Returns
 `(min(WN,WS), min(EN,ES))`.
 
-### `_turn_complete` / `_live_in_bay` (live only)
+### `_live_in_bay` (live only)
 
-Sensor checks used on CoppeliaSim:
-
-* **`_turn_complete`** — stop the spin early once flanks look like a squared-up
-  bay mouth (right: south+north flanks; left: EN+WN after facing west).
-* **`_live_in_bay`** — credit the pad only for a real flank pair
-  (right: `WN`+`ES`; left: `WN`+`EN`). Corridor scrapes alone do not count.
-  Combined with `_enter_depth_ok` so a mouth sighting cannot declare PARKED.
+Credit the pad only for a real flank pair after a full enter
+(right: `WN`+`ES`; left: `WN`+`EN`). Corridor scrapes alone do not count.
+Combined with `_enter_depth_ok` so a mouth sighting cannot declare PARKED.
+Turn-in is **fixed-duration** on purpose — a sensor early-exit matched the
+north-facing curb (EN≈1.1 m) and aborted the spin too early.
 
 ### `compute(readings) -> WheelCommand` — the heart
 
@@ -520,9 +519,10 @@ Fixed differential spin (~90°):
 * Left bay: `(-spin, +spin)` (counter-clockwise → face west)
 * Right bay: `(+spin, -spin)` (clockwise → face east)
 * Offline: spin 4.0 for 36 ticks (`track=0.55`).
-* Live: spin 5.5 for ~72 (left) / ~88 (right) ticks, with optional early exit
-  via `_turn_complete`. Shorter live spins left the nose at ~45–70° so enter
-  drove along the corridor instead of into the pad.
+* Live: spin 5.5 for ~130 (left) / ~155 (right) ticks under
+  ``simxSynchronous`` (1 control tick = 1 sim step). Without sync, a fast
+  Python loop and a slow debug loop held each command for different sim time
+  and the same tick count produced different headings.
 
 #### Phase `enter`
 
@@ -711,8 +711,14 @@ Offline batch used to regenerate deliverable figures:
 | `vrep.py` / `vrepConst.py` / `remoteApi.dll` | CoppeliaSim legacy remote API bindings |
 | `car_measurements.txt` | recorded car poses / AABBs / bay pads |
 | `commands.txt` | short PowerShell cheatsheet |
+| `_live_cars.py` | probe: print yaw-aware car boxes from the live scene |
+| `_live_snapshot.py`, `_live_left_trace.py`, `_diag_park.py`, `_probe_scene.py` | development diagnostics |
+| `_dbg_gap.py`, `_dbg_left.py` | offline FSM/gap debugging traces |
 | `lab.ipynb` / `lab_solutions.ipynb` | course notebook wrappers (if present) |
 | `lab4_solution/` | mirror of the production modules |
+
+Debug scripts are **not** required to run the exercises; they exist because
+scene geometry and gap detection had to be measured and debugged carefully.
 
 ---
 
@@ -798,9 +804,8 @@ sides use open-loop enter.
 
 **Q: Why timed turn_in instead of fuzzy heading control?**  
 A: No compass/yaw sensor is used in the assignment interface — only distances.
-A calibrated spin duration (with a live flank early-exit) is the simple
-non-holonomic way to get ~90°. Too short a spin was the main cause of “PARKED”
-while still sitting in the corridor.
+A calibrated spin duration is the simple non-holonomic way to get ~90°. Too
+short a spin (or a false sensor early-exit) leaves the nose in the corridor.
 
 **Q: Why hard stop at 0.55 m in Exercise 1?**  
 A: Fuzzy centroids can leave a tiny creep near zero membership edges. The hard

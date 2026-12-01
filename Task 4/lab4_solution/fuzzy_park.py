@@ -181,28 +181,10 @@ class ParkingController:
         )
 
     def _gap_hold_ticks(self) -> int:
-        # Leading-edge is near the mouth; hold forward into bay centre.
-        # Live right: keep this short — long holds push the tank past the pad
-        # before turn-in (bay centre ≈ y=3.04).
+        # Live assumes exercise2_park runs with simxSynchronous: 1 tick = 1 sim step.
         if self.prefer_side == "left":
-            return 55
-        return 28 if self.live else 28
-
-    def _turn_complete(self, readings: dict[str, float], front: float) -> bool:
-        """Live: finish spin when nose points into the target bay."""
-        en, es = readings["EN"], readings["ES"]
-        wn = readings["WN"]
-        if self.target_side == "right":
-            # Face east: EN/ES→south, WN/WS→north.
-            south = min(en, es)
-            north = wn
-            flanks_ok = south < 2.0 and north < 2.6
-            nose_ok = 0.9 < front < 2.8
-            return flanks_ok and nose_ok
-        # Face west: EN→north, WN→south.
-        flanks_ok = en < 2.2 and wn < 2.2
-        nose_ok = 0.8 < front < 2.8
-        return flanks_ok and nose_ok
+            return 14 if self.live else 55
+        return 55 if self.live else 28
 
     def compute(self, readings: dict[str, float]) -> WheelCommand:
         for name in SENSOR_NAMES:
@@ -242,12 +224,17 @@ class ParkingController:
                 # max-range at ≈y=2.25 (south half of the marked left pad);
                 # hold a little forward into the bay centre (~y=2.5).
                 if self.live:
+                    # NW alone can flicker open near the corridor entrance
+                    # (false commit ≈y=0.8). Arm only once EN has opened
+                    # (~y≥1.76, parking stretch), then NW max-range ≈y=2.25.
                     nw = readings["NW"]
+                    en = readings["EN"]
                     if not self._in_pulse:
                         if (
                             lot_alive
                             and self._side_was_blocked
-                            and self._block_ticks >= 25
+                            and self._block_ticks >= 40
+                            and en > 3.0
                             and nw > 3.5
                             and 1.60 <= side_front <= 2.35
                             and front > 1.0
@@ -256,8 +243,7 @@ class ParkingController:
                             self._gap_ticks = 0
                     else:
                         self._gap_ticks += 1
-                    # NW opens ≈y=2.25; ~8 ticks at cruise ≈ bay centre 2.5.
-                    ready = self._in_pulse and self._gap_ticks >= 8
+                    ready = self._in_pulse and self._gap_ticks >= self._gap_hold_ticks()
                 else:
                     need_blocks = 95
                     ready = (
@@ -333,9 +319,8 @@ class ParkingController:
         if self.phase == "align":
             self._turn_ticks += 1
             speed = min(max(self._speed(front), 1.2), 2.2)
-            # Live right already held into the mouth — spin immediately.
             if self.live:
-                align_need = 6 if self.target_side == "left" else 3
+                align_need = 8 if self.target_side == "left" else 4
             else:
                 align_need = 10 if self.target_side == "left" else 18
             if self._turn_ticks >= align_need or front < 1.05:
@@ -348,28 +333,19 @@ class ParkingController:
         if self.phase == "turn_in":
             self._turn_ticks += 1
             if self.live:
-                # Measured ≈1.2–1.7° per tick at spin=5; old 40-tick cutoff
-                # left the nose at ~45–70° so enter drove past / along the lot.
+                # Calibrated for synchronous stepping (1 tick = 1 sim dt).
+                # Async+blocking debug loops held each command for 2–3 dt, so
+                # the old ~70-tick spin looked fine there and short here.
                 spin = 5.5
-                # ≈90° in-place. Left overshoots past west if spun too long.
-                need = 72 if self.target_side == "left" else 88
-                min_spin = int(0.78 * need)
+                need = 130 if self.target_side == "left" else 155
             else:
                 need = 36
                 spin = 4.0
-                min_spin = need
             if self.target_side == "left":
                 cmd = WheelCommand(-spin, spin, self.phase)
             else:
                 cmd = WheelCommand(spin, -spin, self.phase)
-            finished = self._turn_ticks >= need
-            if (
-                self.live
-                and self._turn_ticks >= min_spin
-                and self._turn_complete(readings, front)
-            ):
-                finished = True
-            if finished:
+            if self._turn_ticks >= need:
                 self.phase = "enter"
                 self._enter_ticks = 0
             return cmd
@@ -391,13 +367,16 @@ class ParkingController:
 
             if self.target_side == "left":
                 if self.live:
-                    # ~2.4 m from corridor into left pad centre.
                     speed = 3.2
-                    turn = 0.0
-                    turn_gain = 0.0
-                    # Do not stop early on flanks — mouth scrapes look similar.
-                    deep_enough = self._enter_ticks >= 82
-                    max_enter = 100
+                    turn = float(np.clip(readings["WN"] - readings["EN"], -1.8, 1.8))
+                    turn_gain = 0.45
+                    boxed = (
+                        readings["WN"] < 1.0
+                        and readings["EN"] < 1.0
+                        and self._enter_ticks >= 140
+                    )
+                    deep_enough = self._enter_ticks >= 185 or boxed
+                    max_enter = 210
                 else:
                     speed = 3.8
                     turn = 0.0
@@ -408,11 +387,13 @@ class ParkingController:
                     max_enter = 110
             else:
                 if self.live:
-                    # Must reach x≈1.25; flank sight alone is still at the mouth.
-                    speed = max(speed, 3.0)
-                    turn_gain = 0.2
-                    deep_enough = self._enter_ticks >= 68
-                    max_enter = 90
+                    speed = max(speed, 3.2)
+                    turn = float(np.clip(readings["WN"] - readings["ES"], -1.8, 1.8))
+                    turn_gain = 0.45
+                    deep_enough = self._enter_ticks >= 150 or (
+                        self._enter_ticks >= 120 and self._live_in_bay(readings)
+                    )
+                    max_enter = 190
                 else:
                     speed = max(speed, 2.4)
                     turn_gain = 0.35
@@ -422,12 +403,7 @@ class ParkingController:
                     max_enter = 100
 
             if deep_enough or self._enter_ticks > max_enter:
-                if self.live:
-                    self._enter_depth_ok = self._enter_ticks >= (
-                        75 if self.target_side == "left" else 60
-                    )
-                else:
-                    self._enter_depth_ok = True
+                self._enter_depth_ok = True
                 self.phase = "settle"
                 self._settle_ticks = 0
 
@@ -443,18 +419,30 @@ class ParkingController:
         speed, turn = self._slot(front, align)
 
         if self.live:
-            if self._live_in_bay(readings) and self._enter_depth_ok:
+            in_slot = self._live_in_bay(readings) and self._enter_depth_ok
+            if in_slot:
                 self._saw_slot = True
-        elif min(wall_a, wall_b) < 1.6 and max(wall_a, wall_b) < 3.0 and front < 2.4:
-            self._saw_slot = True
-
-        in_slot = self._saw_slot
-        if in_slot and self._settle_ticks > 18:
+        else:
+            if min(wall_a, wall_b) < 1.6 and max(wall_a, wall_b) < 3.0 and front < 2.4:
+                self._saw_slot = True
+            in_slot = self._saw_slot
+        if in_slot and self._settle_ticks > 20:
             return WheelCommand(0.0, 0.0, "done")
-        if in_slot and abs(align) < 0.7 and min(wall_a, wall_b) < 2.0 and self._settle_ticks > 10:
+        if in_slot and abs(align) < 0.7 and min(wall_a, wall_b) < 2.0 and self._settle_ticks > 12:
             return WheelCommand(0.0, 0.0, "done")
-        if self._settle_ticks > 55:
+        if self._settle_ticks > 60:
             return WheelCommand(0.0, 0.0, "done" if in_slot else "missed")
+
+        if (
+            self.live
+            and self._enter_depth_ok
+            and not in_slot
+            and self.target_side == "right"
+            and readings["WN"] < 2.8
+        ):
+            creep = 1.4
+            bias = float(np.clip(readings["WN"] - readings["ES"], -1.5, 1.5)) * 0.5
+            return WheelCommand(self._clip(creep + bias), self._clip(creep - bias), self.phase)
 
         return WheelCommand(
             self._clip(0.35 * speed + 0.40 * turn),
@@ -464,9 +452,14 @@ class ParkingController:
 
     def _live_in_bay(self, readings: dict[str, float]) -> bool:
         """True when opposing bay flanks are visible after turn-in."""
-        # Painted pads have no back wall — front may read max-range when parked.
-        # Right (face east): WN≈north car, ES≈south car.
+        # Painted pads have no back wall — front often goes max-range when deep.
+        # Right (face east): WN≈north car, ES≈south car, nose cleared into pad.
         # Left  (face west): WN≈south car, EN≈north car (WS is unreliable).
+        front = min(readings["NE"], readings["NW"])
         if self.target_side == "right":
-            return readings["WN"] < 1.75 and readings["ES"] < 1.75
-        return readings["WN"] < 1.75 and readings["EN"] < 1.75
+            return (
+                readings["WN"] < 1.70
+                and readings["ES"] < 1.70
+                and front > 2.4
+            )
+        return readings["WN"] < 1.20 and readings["EN"] < 1.20

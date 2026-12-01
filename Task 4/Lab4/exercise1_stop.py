@@ -59,6 +59,7 @@ def main() -> None:
     print("Exercise 1: tank should drive forward, then stop before the wall.")
     print("Ctrl+C to abort.")
 
+    last_log = 0.0
     try:
         while True:
             readings = read_distances(client_id, ["front"], handles, max_range=10.0)
@@ -72,10 +73,15 @@ def main() -> None:
                 break
 
             tank.forward(target)
-            print(
-                f"distance={distance:5.3f} m | velocity={current_speed:4.2f} "
-                f"| target={target:4.2f}"
-            )
+            # Throttle console I/O — printing every 50 ms stalls the loop on Windows.
+            now = time.time()
+            if now - last_log >= 0.5:
+                print(
+                    f"distance={distance:5.3f} m | velocity={current_speed:4.2f} "
+                    f"| target={target:4.2f}",
+                    flush=True,
+                )
+                last_log = now
             time.sleep(0.05)
     except KeyboardInterrupt:
         tank.stop()
